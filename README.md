@@ -24,7 +24,7 @@ An accessible, offline-capable web application for completing, saving, reviewing
   - Portable **Save File (`.json`)** download and **Resume / Import (`.json`)** to move across devices or continue collaboratively
 - **Convenient Offline Draft & Final Review Exports**:
   - **Accessible HTML Report (`.html`)** — standalone offline webpage with Table of Contents, semantic tables, and Print/PDF button
-  - **Microsoft Word Document (`.docx`)** — genuine accessible `.docx` generated completely offline with Word heading styles and repeating table headers
+  - **Microsoft Word Document (`.docx`)** — Word document generated completely offline with heading styles and repeating table headers
   - **Markdown (`.md`)** — plain-text structured summary for email or braille notetakers
   - **Print / Save as PDF** — clean print view directly from the browser
   - Clear **Draft for Review** status banner + pending items checklist while in progress, transitioning to **Completed Profile Report** once marked completed

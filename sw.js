@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daraf-shell-v2';
+const CACHE_NAME = 'daraf-shell-v3';
 
 const APP_ASSETS = [
   './',
