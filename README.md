@@ -28,9 +28,10 @@ An accessible, offline-capable web application for completing, saving, reviewing
   - **Markdown (`.md`)** — plain-text structured summary for email or braille notetakers
   - **Print / Save as PDF** — clean print view directly from the browser
   - Clear **Draft for Review** status banner + pending items checklist while in progress, transitioning to **Completed Profile Report** once marked completed
+- **Live Web App (GitHub Pages):** https://ways2read.github.io/daraf-filler/
 - **Works Offline Two Ways**:
-  1. **Web App / PWA**: Serve the repository root on any static host; the Service Worker (`sw.js`) caches the app for offline use and PWA installation.
-  2. **Standalone Single-File Offline HTML**: Open `dist/accessible-reading-framework-offline.html` directly in any browser (`file://`) with **no server and no internet connection**.
+  1. **Web App / PWA**: Serve the repository root on any static host (such as GitHub Pages); the Service Worker (`sw.js`) caches the app for offline use and PWA installation.
+  2. **Standalone Single-File Offline HTML**: Download `accessible-reading-framework-offline.html` from the **Save & Export** section (or open `dist/accessible-reading-framework-offline.html` directly) in any browser (`file://`) with **no server and no internet connection**.
 
 ## Development & Commands
 

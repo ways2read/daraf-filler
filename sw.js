@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daraf-shell-v1';
+const CACHE_NAME = 'daraf-shell-v2';
 
 const APP_ASSETS = [
   './',
@@ -14,6 +14,7 @@ const APP_ASSETS = [
   './src/export/docx.js',
   './src/export/htmlReport.js',
   './src/export/markdown.js',
+  './dist/accessible-reading-framework-offline.html',
 ];
 
 self.addEventListener('install', (event) => {

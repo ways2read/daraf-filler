@@ -1015,6 +1015,30 @@ function renderExportSection(assessment, progress, store) {
         </ul>
       </div>
 
+      <div class="card">
+        <h3>4. Use This Tool Offline</h3>
+        ${
+          typeof location !== 'undefined' &&
+          (location.protocol === 'file:' ||
+            location.pathname.endsWith('accessible-reading-framework-offline.html'))
+            ? `<p>
+                You are currently using the <strong>standalone offline copy</strong> of this tool. You can copy or email this HTML file directly to colleagues so they can open it in any browser without internet access or a web server.
+              </p>`
+            : `<p>
+                Once loaded, this web app is automatically cached by your browser for offline use (and can be installed as an app). You can also download a single-file standalone copy to save on your computer, share by email, or put on a USB drive for completely offline workshops:
+              </p>
+              <div class="btn-row">
+                <a
+                  class="btn btn-secondary"
+                  href="./dist/accessible-reading-framework-offline.html"
+                  download="accessible-reading-framework-offline.html"
+                >
+                  Download Standalone Offline Tool (.html)
+                </a>
+              </div>`
+        }
+      </div>
+
       ${renderSectionPager('export')}
     </section>
   `;
