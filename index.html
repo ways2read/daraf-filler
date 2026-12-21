@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-font-size="normal" data-reading-spacing="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible, offline-capable self-assessment tool for the Accessible Reading Self-Assessment Framework.">
+  <meta name="theme-color" content="#1b365d">
+  <title>Accessible Reading Self-Assessment Framework</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+  <div class="skip-links">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#section-nav" class="skip-link">Skip to section navigation</a>
+  </div>
+
+  <!-- Screen reader live announcement regions -->
+  <div id="live-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <header id="app-header" class="app-header"></header>
+
+  <div class="app-shell">
+    <nav id="section-nav" class="sidebar-nav" aria-label="Assessment sections"></nav>
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+  </div>
+
+  <footer class="app-footer">
+    <p>
+      <strong>Accessible Reading Self-Assessment Framework</strong> (DAISY Regional Networks — reflects feedback received at the Tokyo workshop and conference, November 2026).
+      All data stays private in your browser and exports offline.
+    </p>
+  </footer>
+
+  <!-- Hidden file picker for resuming from a saved .json file -->
+  <input
+    type="file"
+    id="import-file-input"
+    class="sr-only"
+    accept=".json,application/json"
+    aria-label="Import saved assessment JSON file"
+  >
+
+  <!-- Accessible confirmation dialog -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-body">
+    <h2 id="confirm-dialog-title">Confirm action</h2>
+    <p id="confirm-dialog-body"></p>
+    <div class="btn-row" style="margin-top: 1.25rem;">
+      <button type="button" id="confirm-dialog-ok" class="btn btn-danger-outline">Yes, delete</button>
+      <button type="button" id="confirm-dialog-cancel" class="btn btn-secondary">Cancel</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

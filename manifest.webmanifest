@@ -1,0 +1,17 @@
+{
+  "name": "Accessible Reading Self-Assessment Framework",
+  "short_name": "Accessible Reading",
+  "description": "Offline-capable, screen-reader accessible tool for completing the Accessible Reading Self-Assessment Framework.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#1b365d",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

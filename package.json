@@ -1,0 +1,11 @@
+{
+  "name": "accessible-reading-self-assessment",
+  "version": "1.0.0",
+  "description": "Accessible, offline-capable web tool for the Accessible Reading Self-Assessment Framework (DAISY Regional Networks — reflects feedback received at the Tokyo workshop and conference, November 2026).",
+  "type": "module",
+  "scripts": {
+    "build:offline": "node scripts/build-offline.mjs",
+    "test": "node --test tests/framework.test.mjs"
+  },
+  "private": true
+}

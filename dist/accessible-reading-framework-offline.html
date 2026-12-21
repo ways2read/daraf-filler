@@ -1,0 +1,5080 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-font-size="normal" data-reading-spacing="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible, offline-capable self-assessment tool for the Accessible Reading Self-Assessment Framework.">
+  <meta name="theme-color" content="#1b365d">
+  <title>Accessible Reading Self-Assessment Framework</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20role%3D%22img%22%20aria-label%3D%22Accessible%20Reading%20Self-Assessment%22%3E%0A%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2222%22%20fill%3D%22%231b365d%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M24%2034c0-5%204-9%209-9h23c6%200%2011%203%2014%207%203-4%208-7%2014-7h11c5%200%209%204%209%209v56c0%205-4%209-9%209H84c-6%200-11%203-14%207-3-4-8-7-14-7H33c-5%200-9-4-9-9V34z%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%3Crect%20x%3D%2262%22%20y%3D%2234%22%20width%3D%224%22%20height%3D%2262%22%20fill%3D%22%231b365d%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2242%22%20cy%3D%2252%22%20r%3D%225%22%20fill%3D%22%231b365d%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2242%22%20cy%3D%2268%22%20r%3D%225%22%20fill%3D%22%231b365d%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2252%22%20cy%3D%2260%22%20r%3D%225%22%20fill%3D%22%230f625c%22%2F%3E%0A%20%20%3Crect%20x%3D%2274%22%20y%3D%2247%22%20width%3D%2222%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%231b365d%22%2F%3E%0A%20%20%3Crect%20x%3D%2274%22%20y%3D%2260%22%20width%3D%2222%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%230f625c%22%2F%3E%0A%20%20%3Crect%20x%3D%2274%22%20y%3D%2273%22%20width%3D%2216%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%231b365d%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+  <style>
+/*
+ * Accessible Reading Self-Assessment Framework
+ * Calm, editorial, WCAG AAA-focused stylesheet with Light, Dark, High-Contrast,
+ * Forced Colors, Zoom Reflow (up to 400%), and Print support.
+ */
+
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-subtle: #f0f4f8;
+  --text: #0f172a;
+  --text-muted: #334155;
+  --border: #94a3b8;
+  --border-subtle: #cbd5e1;
+  --primary: #1b365d;
+  --primary-hover: #132846;
+  --primary-text: #ffffff;
+  --primary-soft: #e6eef8;
+  --target: #0f625c;
+  --target-text: #ffffff;
+  --target-soft: #e6f5f3;
+  --focus: #1d4ed8;
+  --draft-bg: #fef3c7;
+  --draft-border: #92400e;
+  --draft-text: #451a03;
+  --done-bg: #dcfce7;
+  --done-border: #166534;
+  --done-text: #052e16;
+  --warn-bg: #ffedd5;
+  --warn-border: #9a3412;
+  --warn-text: #431407;
+  --danger: #991b1b;
+  --radius: 0.5rem;
+  --font-scale: 1;
+  --line-height: 1.6;
+  --letter-spacing: normal;
+  --word-spacing: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-subtle: #1c2842;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --border: #64748b;
+    --border-subtle: #334155;
+    --primary: #93c5fd;
+    --primary-hover: #bfdbfe;
+    --primary-text: #0b1120;
+    --primary-soft: #1e3a5f;
+    --target: #5eead4;
+    --target-text: #042f2e;
+    --target-soft: #133d3a;
+    --focus: #fde047;
+    --draft-bg: #451a03;
+    --draft-border: #f59e0b;
+    --draft-text: #fef3c7;
+    --done-bg: #052e16;
+    --done-border: #4ade80;
+    --done-text: #dcfce7;
+    --warn-bg: #431407;
+    --warn-border: #fb923c;
+    --warn-text: #ffedd5;
+    --danger: #fca5a5;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-subtle: #1c2842;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border: #64748b;
+  --border-subtle: #334155;
+  --primary: #93c5fd;
+  --primary-hover: #bfdbfe;
+  --primary-text: #0b1120;
+  --primary-soft: #1e3a5f;
+  --target: #5eead4;
+  --target-text: #042f2e;
+  --target-soft: #133d3a;
+  --focus: #fde047;
+  --draft-bg: #451a03;
+  --draft-border: #f59e0b;
+  --draft-text: #fef3c7;
+  --done-bg: #052e16;
+  --done-border: #4ade80;
+  --done-text: #dcfce7;
+  --warn-bg: #431407;
+  --warn-border: #fb923c;
+  --warn-text: #ffedd5;
+  --danger: #fca5a5;
+}
+
+:root[data-theme='high-contrast'] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-subtle: #111111;
+  --text: #ffffff;
+  --text-muted: #ffffff;
+  --border: #ffffff;
+  --border-subtle: #ffffff;
+  --primary: #ffeb3b;
+  --primary-hover: #fff59d;
+  --primary-text: #000000;
+  --primary-soft: #1f1f00;
+  --target: #00e5ff;
+  --target-text: #000000;
+  --target-soft: #002229;
+  --focus: #ffeb3b;
+  --draft-bg: #261a00;
+  --draft-border: #ffeb3b;
+  --draft-text: #ffffff;
+  --done-bg: #00290d;
+  --done-border: #69f0ae;
+  --done-text: #ffffff;
+  --warn-bg: #2e1100;
+  --warn-border: #ffab40;
+  --warn-text: #ffffff;
+  --danger: #ff8a80;
+}
+
+:root[data-font-size='large'] {
+  --font-scale: 1.14;
+}
+
+:root[data-font-size='xlarge'] {
+  --font-scale: 1.3;
+}
+
+:root[data-reading-spacing='true'] {
+  --line-height: 1.85;
+  --letter-spacing: 0.04em;
+  --word-spacing: 0.12em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(100% * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing);
+  word-spacing: var(--word-spacing);
+  background: var(--bg);
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+/* Skip links */
+.skip-links {
+  position: relative;
+  z-index: 1000;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: var(--primary-text);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  text-decoration: underline;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.5rem;
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h2:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+/* Header */
+.app-header {
+  background: var(--surface);
+  border-bottom: 3px solid var(--primary);
+  padding: 1rem 1.25rem;
+}
+
+.header-inner {
+  max-width: 82rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.header-brand {
+  flex: 1 1 24rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.site-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  color: var(--primary);
+}
+
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.meta-chip {
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Display preferences panel */
+.display-panel {
+  max-width: 82rem;
+  margin: 1rem auto 0;
+  padding: 1rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.display-panel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  align-items: flex-start;
+}
+
+.pref-group {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pref-group legend,
+.pref-label-heading {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+  color: var(--text);
+}
+
+.pref-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.checkbox-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.checkbox-choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--primary);
+}
+
+/* Layout shell */
+.app-shell {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 58rem) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding: 0.85rem;
+  }
+}
+
+/* Sidebar navigation */
+.sidebar-nav {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+
+@media (max-width: 58rem) {
+  .sidebar-nav {
+    position: static;
+  }
+}
+
+.nav-progress {
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+}
+
+.progress-track {
+  height: 0.65rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.2s ease;
+}
+
+.nav-progress-sub {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.nav-btn {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-subtle);
+}
+
+.nav-btn.is-active {
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: 700;
+  border-color: var(--primary);
+}
+
+.nav-btn-badge {
+  font-size: 0.8rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+/* Main content */
+.main-content {
+  min-width: 0;
+}
+
+.main-content h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+
+.section-intro {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.section-subcount {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+/* Cards & Callouts */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.callout-info {
+  background: var(--primary-soft);
+}
+
+.callout-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.compact-list,
+.guide-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.compact-list li,
+.guide-list li {
+  margin-bottom: 0.4rem;
+}
+
+/* Badges */
+.status-badge {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 2px solid;
+}
+
+.status-draft {
+  background: var(--draft-bg);
+  border-color: var(--draft-border);
+  color: var(--draft-text);
+}
+
+.status-completed {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+  color: var(--done-text);
+}
+
+.status-banner {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  border: 2px solid;
+  margin-bottom: 1.25rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 0.4rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  gap: 0.4rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-subtle);
+  border-color: var(--primary);
+}
+
+.btn-danger-outline {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-danger-outline:hover {
+  background: var(--warn-bg);
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.35rem;
+  min-height: 2.25rem;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-clear {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  min-height: 2rem;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-clear:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 44rem) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.req-hint {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.field input[type='text'],
+.field input[type='date'],
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 0.4rem;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Area jump nav */
+.area-jump-nav {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.jump-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.area-jump-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.jump-link {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jump-link.is-done {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+  color: var(--done-text);
+}
+
+/* Area Card */
+.area-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.area-card-header h3 {
+  margin: 0;
+}
+
+.area-status-pill {
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.pill-done {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+  color: var(--done-text);
+}
+
+.pill-gap {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pill-partial,
+.pill-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+.stage-fieldset,
+.target-fieldset {
+  border: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.fieldset-legend {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+  padding: 0;
+  color: var(--text);
+}
+
+.stage-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stage-option-row {
+  border: 2px solid var(--border-subtle);
+  border-radius: 0.45rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.stage-option-row:hover {
+  border-color: var(--primary);
+}
+
+.stage-option-row.is-current-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.stage-option-row.is-target-marked:not(.is-current-selected) {
+  border-color: var(--target);
+  background: var(--target-soft);
+}
+
+.stage-option-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.stage-option-top input[type='radio'] {
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.stage-option-label {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  min-height: 1.75rem;
+}
+
+.stage-option-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.stage-markers {
+  display: inline-flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid;
+}
+
+.tag-current {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.tag-target {
+  background: var(--target);
+  color: var(--target-text);
+  border-color: var(--target);
+}
+
+.stage-option-desc {
+  margin: 0.35rem 0 0 2rem;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+/* Target & Audience pill radios */
+.target-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.pill-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.pill-choice:hover {
+  border-color: var(--primary);
+  background: var(--surface-subtle);
+}
+
+.pill-choice.is-selected {
+  border-color: var(--target);
+  background: var(--target-soft);
+}
+
+.pill-choice input[type='radio'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--target);
+  cursor: pointer;
+}
+
+.target-feedback {
+  margin-top: 0.65rem;
+}
+
+.target-preview {
+  margin: 0.4rem 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--target-soft);
+  border-left: 4px solid var(--target);
+  border-radius: 0.3rem;
+  font-size: 0.92rem;
+}
+
+.gap-callout {
+  margin: 0.45rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.3rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+}
+
+.gap-positive {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.gap-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+/* Area notes & wording feedback */
+.area-notes-block {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wording-details summary,
+.pending-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+  min-height: 2.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.wording-field {
+  margin-top: 0.5rem;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.data-table caption {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table thead th {
+  background: var(--surface-subtle);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.stage-bar {
+  display: flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+}
+
+.stage-bar-cell {
+  border: 1px solid var(--border);
+  border-radius: 0.2rem;
+  padding: 0.1rem 0.35rem;
+  background: var(--surface);
+}
+
+.stage-bar-cell.is-current {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.stage-bar-cell.is-target {
+  background: var(--target);
+  color: var(--target-text);
+  border-color: var(--target);
+  font-weight: 700;
+}
+
+.stage-bar-cell.is-both {
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.stage-bar-cell.is-gap {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+/* Profile & Export specific */
+.checklist {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.checklist li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.checklist li.check-ok {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+  color: var(--done-text);
+}
+
+.checklist li.check-todo {
+  background: var(--draft-bg);
+  border-color: var(--draft-border);
+  color: var(--draft-text);
+}
+
+.pending-list {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.pending-list li {
+  margin-bottom: 0.35rem;
+}
+
+.summary-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.export-option {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.export-option h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.export-option p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.status-switch-row {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quick-resume-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+
+.quick-resume-bar span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.saved-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface-subtle);
+}
+
+.saved-item.is-active {
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
+}
+
+.saved-item-meta {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.saved-item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Section pager */
+.section-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border-subtle);
+}
+
+/* Footer */
+.app-footer {
+  max-width: 82rem;
+  margin: 1rem auto 2rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Native dialog */
+dialog.confirm-dialog {
+  max-width: 30rem;
+  width: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog.confirm-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.65);
+}
+
+/* Windows Forced Colors (High Contrast) support */
+@media (forced-colors: active) {
+  .btn,
+  .nav-btn,
+  .pill-choice,
+  .stage-option-row,
+  .card,
+  .status-badge,
+  .tag {
+    border: 2px solid ButtonText;
+  }
+  .nav-btn.is-active,
+  .btn-primary,
+  .stage-option-row.is-current-selected,
+  .pill-choice.is-selected {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .skip-links,
+  .sidebar-nav,
+  .header-actions,
+  .display-panel,
+  .section-pager,
+  .btn-clear {
+    display: none !important;
+  }
+  .app-shell {
+    display: block;
+    padding: 0;
+  }
+  .card {
+    break-inside: avoid;
+    border: 1px solid #666;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="skip-links">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#section-nav" class="skip-link">Skip to section navigation</a>
+  </div>
+
+  <!-- Screen reader live announcement regions -->
+  <div id="live-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <header id="app-header" class="app-header"></header>
+
+  <div class="app-shell">
+    <nav id="section-nav" class="sidebar-nav" aria-label="Assessment sections"></nav>
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+  </div>
+
+  <footer class="app-footer">
+    <p>
+      <strong>Accessible Reading Self-Assessment Framework</strong> (DAISY Regional Networks — reflects feedback received at the Tokyo workshop and conference, November 2026).
+      All data stays private in your browser and exports offline.
+    </p>
+  </footer>
+
+  <!-- Hidden file picker for resuming from a saved .json file -->
+  <input
+    type="file"
+    id="import-file-input"
+    class="sr-only"
+    accept=".json,application/json"
+    aria-label="Import saved assessment JSON file"
+  >
+
+  <!-- Accessible confirmation dialog -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-body">
+    <h2 id="confirm-dialog-title">Confirm action</h2>
+    <p id="confirm-dialog-body"></p>
+    <div class="btn-row" style="margin-top: 1.25rem;">
+      <button type="button" id="confirm-dialog-ok" class="btn btn-danger-outline">Yes, delete</button>
+      <button type="button" id="confirm-dialog-cancel" class="btn btn-secondary">Cancel</button>
+    </div>
+  </dialog>
+
+  <script>
+(function () {
+'use strict';
+/* === src/data/framework.js === */
+/**
+ * Accessible Reading Self-Assessment Framework
+ * Framework specification reflecting feedback received at the Tokyo workshop and conference, November 2026.
+ */
+
+const FRAMEWORK_META = {
+  title: 'Accessible Reading Self-Assessment Framework',
+  subtitle: 'Reflects feedback received at the Tokyo workshop and conference, November 2026',
+  version: 'tokyo-nov-2026',
+  intro:
+    'This framework is intended to help a country or region agree where it stands on access to reading and learning materials for people with print disabilities and related access needs. It also helps the group identify what to prioritize next. It grew out of discussions in the DAISY Regional Networks and reflects feedback received at the Tokyo workshop and conference, November 2026.',
+  purpose: [
+    {
+      label: 'What it measures',
+      text: 'whether people who cannot read standard print can get the books, textbooks and information they need. That means at the same time, price and quality as everyone else, in their own language and in a format that works for them.',
+    },
+    {
+      label: 'Unit of assessment',
+      text: 'a country, or a region within a country (for example a state, or a language community).',
+    },
+    {
+      label: 'Who takes part',
+      text: "a mixed group reaching shared answers by consensus. This should include disabled people's organizations and print disabled readers, together with authorized entities, libraries and producers, the education ministry, publishers and anyone who funds the work.",
+    },
+    {
+      label: 'What it produces',
+      text: 'a profile, not a score. Each area gets a current stage and a target stage for three years from now. The gaps between the two are the starting point for discussing priorities. There is no overall total and no ranking between countries.',
+    },
+    {
+      label: 'Scope and direction of travel',
+      text: 'the core is the people covered by the Marrakesh Treaty. Areas and audiences for Deaf and hard of hearing readers and people with intellectual disabilities are included, because accessible publications increasingly carry sign language video, captions and easy-to-read versions. Any area can be marked N/A.',
+    },
+    {
+      label: 'How the framework is structured',
+      text: 'there are 16 core areas in five groups. Each area has a draft statement for every stage, for the group to test and reword.',
+    },
+  ],
+  relatedFrameworks: [
+    {
+      name: 'G3ict DARE Index',
+      assesses: "Countries' digital accessibility under the CRPD, in 137 countries",
+      borrowed: 'Its split into commitments, capacity and outcomes, and its 0 to 5 implementation scale',
+    },
+    {
+      name: 'W3C Accessibility Maturity Model',
+      assesses: "Organizations' accessibility practice, at four levels",
+      borrowed: 'Cumulative stages, evidence for each stage, a profile instead of a score',
+    },
+    {
+      name: 'World Bank SABER',
+      assesses: 'Education policy in countries at all income levels',
+      borrowed: 'Stages that work across income levels',
+    },
+    {
+      name: 'WHO assistive technology capacity assessment',
+      assesses: 'National assistive technology systems, assessed with stakeholders',
+      borrowed: 'Checking that people, policy, products, personnel and provision are all covered',
+    },
+    {
+      name: 'UN Disability Inclusion Strategy',
+      assesses: "UN entities' disability inclusion",
+      borrowed: 'Plain-language ratings agreed through self-assessment',
+    },
+    {
+      name: 'IFLA KPI Handbook',
+      assesses: 'Libraries serving print-disabled people',
+      borrowed: 'Possible evidence for the reach and distribution areas',
+    },
+  ],
+};
+
+const STAGE_OPTIONS = [
+  { value: '1', number: 1, shortLabel: '1. Absent or ad hoc', label: 'Stage 1: Absent or ad hoc' },
+  { value: '2', number: 2, shortLabel: '2. Emerging', label: 'Stage 2: Emerging' },
+  { value: '3', number: 3, shortLabel: '3. Established', label: 'Stage 3: Established' },
+  { value: '4', number: 4, shortLabel: '4. Integrated', label: 'Stage 4: Integrated' },
+  { value: '5', number: 5, shortLabel: '5. Leading', label: 'Stage 5: Leading' },
+  { value: 'na', number: null, shortLabel: 'N/A', label: 'N/A (Not applicable)' },
+  { value: 'dont_know', number: null, shortLabel: "Don't know", label: "Don't know" },
+];
+
+const STAGE_BY_VALUE = Object.fromEntries(STAGE_OPTIONS.map((s) => [s.value, s]));
+
+const AUDIENCE_RATINGS = [
+  { value: 'not_served', label: 'Not served' },
+  { value: 'partly_served', label: 'Partly served' },
+  { value: 'well_served', label: 'Well served' },
+  { value: 'na', label: 'N/A' },
+  { value: 'dont_know', label: "Don't know" },
+];
+
+const AUDIENCE_RATING_BY_VALUE = Object.fromEntries(
+  AUDIENCE_RATINGS.map((r) => [r.value, r])
+);
+
+const UNIT_TYPES = [
+  { value: 'country', label: 'Country' },
+  { value: 'region', label: 'Region or state within a country' },
+  { value: 'language_community', label: 'Language community' },
+  { value: 'other', label: 'Other' },
+];
+
+const GROUPS = [
+  {
+    id: 'group-a',
+    letter: 'A',
+    title: 'Foundations',
+    fullTitle: 'A. Foundations',
+    areas: [
+      {
+        id: 'area-1',
+        code: '1',
+        title: 'Copyright and the Marrakesh Treaty',
+        stages: {
+          '1': 'No copyright exception for people with print disabilities; rightsholders decide case by case.',
+          '2': 'A narrow exception exists (for example braille only, or blind people only), or the Treaty is ratified but not yet in national law.',
+          '3': 'The Marrakesh Treaty is ratified and in national law; authorized entities can make and share accessible copies, including across borders.',
+          '4': 'Authorized entities use the exception routinely without legal doubt; no extra conditions such as commercial-availability checks or compensation get in the way.',
+          '5': 'The exception goes beyond the Treaty minimum (for example all disabilities that affect reading, audiovisual works, sign language and easy-to-read versions); the law is reviewed with users.',
+        },
+      },
+      {
+        id: 'area-2',
+        code: '2',
+        title: 'Accessibility and education law',
+        stages: {
+          '1': 'Absence of laws or policies that require books, learning materials or digital content to be accessible.',
+          '2': 'General disability rights law exists (for example the CRPD is ratified), but no specific duty for publishing, education or procurement.',
+          '3': 'Specific duties exist: education authorities must provide accessible learning materials, and public bodies buy accessible content.',
+          '4': 'Accessibility requirements apply to commercial e-books and reading software and are enforced, as under the European Accessibility Act.',
+          '5': "The law is monitored and updated with disabled people's organizations, keeping up with new formats and AI.",
+        },
+      },
+      {
+        id: 'area-3',
+        code: '3',
+        title: 'Coordination and user involvement',
+        stages: {
+          '1': 'Organizations work separately; nobody has a shared picture of who does what.',
+          '2': 'Informal contacts or a network exist, mostly among specialist organizations.',
+          '3': "A recognized national body or forum coordinates producers, libraries and authorized entities and avoids duplication; disabled people's organizations take part.",
+          '4': 'Coordination includes publishers, the education ministry and public libraries; a national plan with targets exists; readers shape priorities.',
+          '5': 'The plan is reviewed against evidence, and the country shares its model with others in the region.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'group-b',
+    letter: 'B',
+    title: 'Content',
+    fullTitle: 'B. Content',
+    areas: [
+      {
+        id: 'area-4',
+        code: '4',
+        title: 'Born accessible publishing',
+        stages: {
+          '1': 'Publishers are unaware of accessibility; e-books, where they exist, are not accessible.',
+          '2': 'A few publishers produce accessible EPUB, usually through a pilot or a champion.',
+          '3': 'Many major publishers produce accessible EPUB with accessibility metadata; DRM is accessible where used; training and support is available locally.',
+          '4': 'Accessible publishing is normal practice in trade, education and government publishing; files are checked (for example with Ace by DAISY); specialist producers get publisher files routinely.',
+          '5': 'Nearly all new titles are accessible at launch, including complex content; local publishers take part in standards work.',
+        },
+      },
+      {
+        id: 'area-5',
+        code: '5',
+        title: 'Production of converted accessible formats',
+        stages: {
+          '1': 'Little or no production; volunteers occasionally record or transcribe on request.',
+          '2': 'One or a few organizations produce audio, braille or text formats in small volumes, slowly and in few languages.',
+          '3': 'Production is planned against reader demand, uses international standards (DAISY, EPUB), and quality and turnaround are measured.',
+          '4': 'Producers work from publisher files and use automation, including AI and synthetic speech, to raise volume and cut turnaround; skilled staff focus on complex content.',
+          '5': 'Any requested title can be made accessible in a time readers find acceptable; producers share tools and files internationally.',
+        },
+      },
+      {
+        id: 'area-6',
+        code: '6',
+        title: 'Braille production',
+        stages: {
+          '1': 'Braille is produced in small volume; there is no agreed braille code for national languages.',
+          '2': 'A braille code exists for the main language but is not fully documented; embossing capacity is limited, often in one place.',
+          '3': 'A recognized authority maintains documented codes and formatting guidelines; national languages work in braille translation software such as Liblouis and Duxbury; core materials meet demand.',
+          '4': 'Braille is produced from digital files, including electronic braille for refreshable displays; textbooks are available in braille whenever needed.',
+          '5': 'Paper and electronic braille are available on demand, including math and science codes; braille literacy is actively promoted.',
+        },
+      },
+      {
+        id: 'area-7a',
+        code: '7a',
+        title: 'School learning materials',
+        stages: {
+          '1': 'Learners with print disabilities rarely have their textbooks; teachers or families adapt materials themselves.',
+          '2': 'Some textbooks for some grades are converted, sometimes late, mostly for special schools.',
+          '3': 'Education authorities plan and fund accessible textbooks at all school levels; most arrive by the start of term, including in inclusive schools.',
+          '4': 'Textbooks are bought accessible from publishers, so learners get the same book at the same time; exams are accessible.',
+          '5': 'All curriculum materials and digital learning platforms are accessible from the start, and learner outcomes are monitored.',
+        },
+      },
+      {
+        id: 'area-7b',
+        code: '7b',
+        title: 'Higher education materials',
+        stages: {
+          '1': 'Students with print disabilities in colleges and universities find, convert or pay for accessible copies of course materials themselves.',
+          '2': 'Some universities have a disability service that converts reading lists on request, often late and only for some courses.',
+          '3': 'Most universities have a disability service that provides accessible course materials on time; a shared national service or repository avoids each institution converting the same title.',
+          '4': 'University libraries buy accessible e-books and journals with accessibility metadata; course materials and learning platforms are accessible from the start.',
+          '5': 'Students with print disabilities enter and complete higher education at the same rate as their peers; accessibility is built into licences with academic publishers and monitored.',
+        },
+      },
+      {
+        id: 'area-8',
+        code: '8',
+        title: 'STEM content',
+        stages: {
+          '1': 'Math, science and technical content is not provided accessibly, or only as spoken descriptions from teachers.',
+          '2': 'A few specialists produce some STEM materials, such as braille math or tactile diagrams; digital math is not supported.',
+          '3': 'Math is produced in accessible digital form and read with speech and braille; images are described; tactile graphics are made for the core curriculum.',
+          '4': 'Publishers deliver STEM content with accessible math, chemistry and described images; learners read and write math with mainstream tools.',
+          '5': 'Learners with print disabilities take STEM subjects at the same rate as their peers; the country contributes to STEM accessibility tools and practice.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'group-c',
+    letter: 'C',
+    title: 'Getting content to readers',
+    fullTitle: 'C. Getting content to readers',
+    areas: [
+      {
+        id: 'area-9',
+        code: '9',
+        title: 'Distribution and discovery',
+        stages: {
+          '1': 'Readers have no way to find out which accessible titles exist; supply depends on personal contact.',
+          '2': 'A library or producer offers a catalogue and lending, mostly of physical formats, to readers in main cities.',
+          '3': 'An online library lets registered readers search, download or stream titles; physical formats also reach rural readers.',
+          '4': 'Accessible titles can be found in mainstream libraries and education platforms through accessibility metadata; registering is simple.',
+          '5': 'Readers get what they need through the channel they choose, from a shared national catalogue, with personal support when needed.',
+        },
+      },
+      {
+        id: 'area-10',
+        code: '10',
+        title: 'International cooperation and exchange',
+        stages: {
+          '1': 'Readers cannot get titles from other countries.',
+          '2': 'An authorized entity exists but is not yet connected to international exchange or not connected to readers. Some users use Bookshare International.',
+          '3': 'The authorized entity has joined the ABC Global Book Service or otherwise imports titles from other countries.',
+          '4': 'The country exports its own titles; readers use the ABC Beneficiary Application or similar directly; exchange with neighbors is routine.',
+          '5': 'The country leads regional cooperation and shares tools, standards and training with others.',
+        },
+      },
+      {
+        id: 'area-11',
+        code: '11',
+        title: 'Reach',
+        stages: {
+          '1': 'Nobody knows how many people need accessible reading or how many are served.',
+          '2': 'Estimates of need exist; mainly people already known to blindness organizations are served.',
+          '3': 'Registered readers are counted and compared with estimated need; reach is growing, including outside the capital.',
+          '4': 'At least half of the people who need the service are connected to it, across ages and disabilities.',
+          '5': 'Reach is measured routinely for each audience group, and gaps are closed through targeted outreach.',
+        },
+      },
+      {
+        id: 'area-12',
+        code: '12',
+        title: 'Reading equity',
+        stages: {
+          '1': 'Print disabled readers are not asked whether titles arrive on time or at a fair price.',
+          '2': "Readers' complaints and feedback about delays and cost are collected informally.",
+          '3': 'Delivery times, cost to readers and satisfaction are measured regularly.',
+          '4': 'Readers can buy accessible e-books commercially at the same price as print; most titles reach them at the same time as print.',
+          '5': 'Parity in time, price and quality is monitored and maintained for every audience group.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'group-d',
+    letter: 'D',
+    title: 'Reading',
+    fullTitle: 'D. Reading',
+    areas: [
+      {
+        id: 'area-13',
+        code: '13',
+        title: 'Reading solutions',
+        stages: {
+          '1': 'Few readers have devices or software that read accessible formats, and none support national languages.',
+          '2': 'Some devices (audio players, laptops, braille displays) come through projects; costs are high and language support is limited.',
+          '3': 'Affordable reading apps and devices work in national languages, including synthetic voices; a scheme provides or subsidizes devices.',
+          '4': 'Mainstream phones, computers and reading apps handle accessible publications well in national languages; specialist devices are funded where needed.',
+          '5': 'Readers choose freely among affordable solutions; local languages have high-quality voices and braille support.',
+        },
+      },
+      {
+        id: 'area-14',
+        code: '14',
+        title: 'Skills and support',
+        stages: {
+          '1': 'No training is available for readers, families, teachers or librarians.',
+          '2': 'Training happens through occasional workshops or individual specialists.',
+          '3': 'Readers get regular training in braille and digital reading skills; teachers and librarians are trained; help is available when things go wrong.',
+          '4': 'Accessibility is part of teacher training, library qualifications and publishing courses.',
+          '5': 'Readers themselves train others; professional development keeps pace with new technology.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'group-e',
+    letter: 'E',
+    title: 'Sustaining',
+    fullTitle: 'E. Sustaining',
+    areas: [
+      {
+        id: 'area-15',
+        code: '15',
+        title: 'Funding and workforce',
+        stages: {
+          '1': 'Services depend on volunteers and one-off donations.',
+          '2': 'Some short-term funding comes from donors or government; a few skilled staff carry the work.',
+          '3': 'Government provides multi-year funding; there are enough trained staff for core services.',
+          '4': 'Costs are shared with mainstream bodies such as publishers and education authorities, reducing dependence on specialist budgets; career paths exist.',
+          '5': 'Funding is secure and linked to measured outcomes; the country invests in innovation.',
+        },
+      },
+      {
+        id: 'area-16',
+        code: '16',
+        title: 'Language coverage',
+        stages: {
+          '1': 'Accessible materials exist only in a dominant international language, not in the languages people learn and read in.',
+          '2': 'Accessible materials exist in the main national language. It has a braille code and synthetic voice; other local languages may have neither.',
+          '3': 'All official languages have regular production of accessible materials, a documented braille code and at least one synthetic voice.',
+          '4': 'Local languages used in schools also have accessible materials, braille tables and synthetic voices, and mainstream reading tools support them.',
+          '5': 'Readers can get accessible content in every language they learn and read in, with good-quality voices and braille; the country shares language resources such as voices and braille tables openly.',
+        },
+      },
+    ],
+  },
+];
+
+const ALL_AREAS = GROUPS.flatMap((group) =>
+  group.areas.map((area) => ({
+    ...area,
+    groupId: group.id,
+    groupLetter: group.letter,
+    groupTitle: group.title,
+    groupFullTitle: group.fullTitle,
+  }))
+);
+
+const AUDIENCES_INTRO =
+  "This grid shows who the system works for and who it leaves out. Many countries serve blind readers well and barely reach dyslexic readers or people with intellectual disabilities. The group picks a rating for each audience (not served, partly served, well served, N/A, don't know), and the gaps feed into the priority discussion.";
+
+const AUDIENCES = [
+  { id: 'aud-blind', name: 'Blind' },
+  { id: 'aud-low-vision', name: 'Low vision' },
+  { id: 'aud-deafblind', name: 'Deafblind' },
+  { id: 'aud-dyslexia', name: 'Dyslexia and other specific learning disabilities' },
+  {
+    id: 'aud-physical',
+    name: 'Physical disabilities that prevent holding a book or turning pages',
+  },
+  { id: 'aud-intellectual', name: 'Intellectual disabilities' },
+  { id: 'aud-deaf-sign', name: 'Deaf sign language users' },
+  { id: 'aud-hard-of-hearing', name: 'Hard of hearing' },
+  { id: 'aud-older', name: 'Older people with age-related sight loss' },
+];
+
+const NAV_SECTIONS = [
+  { id: 'setup', label: 'Setup & Context', shortLabel: 'Setup', kind: 'setup' },
+  ...GROUPS.map((g) => ({
+    id: g.id,
+    label: g.fullTitle,
+    shortLabel: `${g.letter}. ${g.title}`,
+    kind: 'group',
+  })),
+  { id: 'audiences', label: 'Audiences Served', shortLabel: 'Audiences', kind: 'audiences' },
+  { id: 'profile', label: 'Profile & Priorities', shortLabel: 'Profile', kind: 'profile' },
+  { id: 'export', label: 'Save & Export', shortLabel: 'Export', kind: 'export' },
+  { id: 'guide', label: 'Framework Guide', shortLabel: 'Guide', kind: 'guide' },
+];
+
+
+/* === src/state/store.js === */
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatUnitType(value) {
+  return UNIT_TYPES.find((u) => u.value === value)?.label ?? value;
+}
+
+const STORAGE_KEY = 'daraf_assessments_v1';
+const PREFS_KEY = 'daraf_display_prefs_v1';
+const EXPORT_SCHEMA_VERSION = 1;
+
+function generateId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `daraf-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function todayISODate() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function createEmptyAssessment(overrides = {}) {
+  const now = new Date().toISOString();
+  const areas = {};
+  for (const area of ALL_AREAS) {
+    areas[area.id] = {
+      current: '',
+      target: '',
+      notes: '',
+      wordingFeedback: '',
+    };
+  }
+  const audiences = {};
+  for (const aud of AUDIENCES) {
+    audiences[aud.id] = {
+      rating: '',
+      notes: '',
+    };
+  }
+
+  return {
+    schemaVersion: EXPORT_SCHEMA_VERSION,
+    frameworkVersion: FRAMEWORK_META.version,
+    id: generateId(),
+    status: 'draft', // 'draft' | 'completed'
+    createdAt: now,
+    updatedAt: now,
+    completedAt: null,
+    lastSection: 'setup',
+    meta: {
+      unitName: '',
+      unitType: 'country',
+      assessmentDate: todayISODate(),
+      targetHorizon: '3 years',
+      participants: '',
+      facilitator: '',
+      contextNotes: '',
+    },
+    areas,
+    audiences,
+    priorities: {
+      summary: '',
+      topActions: '',
+      nextReviewDate: '',
+    },
+    ...overrides,
+  };
+}
+
+function sanitizeAssessment(raw) {
+  if (!raw || typeof raw !== 'object') {
+    throw new Error('Invalid assessment data: expected an object.');
+  }
+
+  const base = createEmptyAssessment();
+  const validStageValues = new Set(['', ...Object.keys(STAGE_BY_VALUE)]);
+  const validAudienceValues = new Set(['', ...Object.keys(AUDIENCE_RATING_BY_VALUE)]);
+
+  base.id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : base.id;
+  base.status = raw.status === 'completed' ? 'completed' : 'draft';
+  base.createdAt = typeof raw.createdAt === 'string' ? raw.createdAt : base.createdAt;
+  base.updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString();
+  base.completedAt = typeof raw.completedAt === 'string' ? raw.completedAt : null;
+  base.lastSection = typeof raw.lastSection === 'string' ? raw.lastSection : 'setup';
+
+  if (raw.meta && typeof raw.meta === 'object') {
+    base.meta.unitName = String(raw.meta.unitName ?? '');
+    base.meta.unitType = ['country', 'region', 'language_community', 'other'].includes(
+      raw.meta.unitType
+    )
+      ? raw.meta.unitType
+      : 'country';
+    base.meta.assessmentDate = String(raw.meta.assessmentDate ?? todayISODate());
+    base.meta.targetHorizon = String(raw.meta.targetHorizon ?? '3 years') || '3 years';
+    base.meta.participants = String(raw.meta.participants ?? '');
+    base.meta.facilitator = String(raw.meta.facilitator ?? '');
+    base.meta.contextNotes = String(raw.meta.contextNotes ?? '');
+  }
+
+  if (raw.areas && typeof raw.areas === 'object') {
+    for (const area of ALL_AREAS) {
+      const entry = raw.areas[area.id];
+      if (entry && typeof entry === 'object') {
+        const cur = String(entry.current ?? '');
+        const tgt = String(entry.target ?? '');
+        base.areas[area.id] = {
+          current: validStageValues.has(cur) ? cur : '',
+          target: validStageValues.has(tgt) ? tgt : '',
+          notes: String(entry.notes ?? ''),
+          wordingFeedback: String(entry.wordingFeedback ?? ''),
+        };
+      }
+    }
+  }
+
+  if (raw.audiences && typeof raw.audiences === 'object') {
+    for (const aud of AUDIENCES) {
+      const entry = raw.audiences[aud.id];
+      if (entry && typeof entry === 'object') {
+        const rating = String(entry.rating ?? '');
+        base.audiences[aud.id] = {
+          rating: validAudienceValues.has(rating) ? rating : '',
+          notes: String(entry.notes ?? ''),
+        };
+      }
+    }
+  }
+
+  if (raw.priorities && typeof raw.priorities === 'object') {
+    base.priorities.summary = String(raw.priorities.summary ?? '');
+    base.priorities.topActions = String(raw.priorities.topActions ?? '');
+    base.priorities.nextReviewDate = String(raw.priorities.nextReviewDate ?? '');
+  }
+
+  return base;
+}
+
+/**
+ * Compute numeric gap between target stage and current stage when both are 1..5.
+ * Returns null if either is empty, 'na', or 'dont_know'.
+ */
+function computeAreaGap(areaEntry) {
+  if (!areaEntry) return null;
+  const cur = STAGE_BY_VALUE[areaEntry.current]?.number ?? null;
+  const tgt = STAGE_BY_VALUE[areaEntry.target]?.number ?? null;
+  if (cur === null || tgt === null) return null;
+  return tgt - cur;
+}
+
+function formatStageLabel(value) {
+  if (!value) return 'Not yet selected';
+  return STAGE_BY_VALUE[value]?.shortLabel ?? value;
+}
+
+function formatAudienceRating(value) {
+  if (!value) return 'Not yet rated';
+  return AUDIENCE_RATING_BY_VALUE[value]?.label ?? value;
+}
+
+function computeProgress(assessment) {
+  const totalAreas = ALL_AREAS.length;
+  let areasComplete = 0;
+  let areasPartial = 0;
+  let areasUnanswered = 0;
+  const incompleteAreas = [];
+  const dontKnowAreas = [];
+  const naAreas = [];
+  const priorityGaps = [];
+  const lowerTargetWarnings = [];
+
+  for (const area of ALL_AREAS) {
+    const entry = assessment.areas[area.id] || { current: '', target: '', notes: '', wordingFeedback: '' };
+    const hasCurrent = Boolean(entry.current);
+    const hasTarget = Boolean(entry.target);
+    // An area is considered answered if current is N/A (target optional or N/A) OR both current & target are set
+    const isComplete = (hasCurrent && hasTarget) || entry.current === 'na';
+
+    if (isComplete) {
+      areasComplete += 1;
+    } else if (hasCurrent || hasTarget) {
+      areasPartial += 1;
+      incompleteAreas.push({
+        area,
+        missing: !hasCurrent ? 'current stage' : 'target stage',
+      });
+    } else {
+      areasUnanswered += 1;
+      incompleteAreas.push({
+        area,
+        missing: 'current and target stage',
+      });
+    }
+
+    if (entry.current === 'dont_know' || entry.target === 'dont_know') {
+      dontKnowAreas.push({ area, entry });
+    }
+    if (entry.current === 'na' || entry.target === 'na') {
+      naAreas.push({ area, entry });
+    }
+
+    const gap = computeAreaGap(entry);
+    if (gap !== null && gap > 0) {
+      priorityGaps.push({
+        area,
+        current: Number(entry.current),
+        target: Number(entry.target),
+        gap,
+        notes: entry.notes,
+      });
+    } else if (gap !== null && gap < 0) {
+      lowerTargetWarnings.push({
+        area,
+        current: Number(entry.current),
+        target: Number(entry.target),
+        gap,
+      });
+    }
+  }
+
+  priorityGaps.sort((a, b) => b.gap - a.gap || a.current - b.current);
+
+  const totalAudiences = AUDIENCES.length;
+  let audiencesComplete = 0;
+  const incompleteAudiences = [];
+  const underservedAudiences = [];
+  const dontKnowAudiences = [];
+
+  for (const aud of AUDIENCES) {
+    const entry = assessment.audiences[aud.id] || { rating: '', notes: '' };
+    if (entry.rating) {
+      audiencesComplete += 1;
+      if (entry.rating === 'not_served' || entry.rating === 'partly_served') {
+        underservedAudiences.push({ audience: aud, entry });
+      }
+      if (entry.rating === 'dont_know') {
+        dontKnowAudiences.push({ audience: aud, entry });
+      }
+    } else {
+      incompleteAudiences.push(aud);
+    }
+  }
+
+  const groupProgress = GROUPS.map((group) => {
+    let done = 0;
+    for (const area of group.areas) {
+      const entry = assessment.areas[area.id];
+      if (entry && ((entry.current && entry.target) || entry.current === 'na')) {
+        done += 1;
+      }
+    }
+    return {
+      groupId: group.id,
+      done,
+      total: group.areas.length,
+    };
+  });
+
+  const hasUnitName = Boolean(assessment.meta.unitName && assessment.meta.unitName.trim());
+  const totalItems = totalAreas + totalAudiences;
+  const completedItems = areasComplete + audiencesComplete;
+  const percent = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+  const readyToComplete = hasUnitName && areasComplete === totalAreas && audiencesComplete === totalAudiences;
+
+  return {
+    totalAreas,
+    areasComplete,
+    areasPartial,
+    areasUnanswered,
+    incompleteAreas,
+    dontKnowAreas,
+    naAreas,
+    priorityGaps,
+    lowerTargetWarnings,
+    totalAudiences,
+    audiencesComplete,
+    incompleteAudiences,
+    underservedAudiences,
+    dontKnowAudiences,
+    groupProgress,
+    hasUnitName,
+    totalItems,
+    completedItems,
+    percent,
+    readyToComplete,
+  };
+}
+
+function getAssessmentDisplayName(assessment) {
+  const name = assessment?.meta?.unitName?.trim();
+  return name || 'Untitled Assessment';
+}
+
+function slugifyFilename(text) {
+  return (
+    String(text || 'assessment')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60) || 'assessment'
+  );
+}
+
+function buildExportFilename(assessment, ext) {
+  const slug = slugifyFilename(assessment.meta.unitName || 'accessible-reading');
+  const statusTag = assessment.status === 'completed' ? 'completed' : 'draft';
+  const dateTag = assessment.meta.assessmentDate || todayISODate();
+  return `accessible-reading-${slug}-${statusTag}-${dateTag}.${ext}`;
+}
+
+function serializeAssessmentJson(assessment) {
+  return JSON.stringify(
+    {
+      ...assessment,
+      schemaVersion: EXPORT_SCHEMA_VERSION,
+      frameworkVersion: FRAMEWORK_META.version,
+      exportedAt: new Date().toISOString(),
+    },
+    null,
+    2
+  );
+}
+
+function parseAssessmentJson(jsonString) {
+  let parsed;
+  try {
+    parsed = JSON.parse(jsonString);
+  } catch {
+    throw new Error('The selected file is not valid JSON.');
+  }
+  if (!parsed || typeof parsed !== 'object' || (!parsed.areas && !parsed.meta)) {
+    throw new Error('This JSON file does not appear to be an Accessible Reading Self-Assessment file.');
+  }
+  return sanitizeAssessment(parsed);
+}
+
+/**
+ * Local storage persistence for multiple assessments & display preferences.
+ */
+function loadStore(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storage) {
+    const first = createEmptyAssessment();
+    return { activeId: first.id, items: [first] };
+  }
+  try {
+    const raw = storage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const first = createEmptyAssessment();
+      return { activeId: first.id, items: [first] };
+    }
+    const parsed = JSON.parse(raw);
+    const items = Array.isArray(parsed.items)
+      ? parsed.items.map((item) => sanitizeAssessment(item))
+      : [];
+    if (items.length === 0) {
+      const first = createEmptyAssessment();
+      return { activeId: first.id, items: [first] };
+    }
+    const activeId = items.some((i) => i.id === parsed.activeId) ? parsed.activeId : items[0].id;
+    return { activeId, items };
+  } catch {
+    const first = createEmptyAssessment();
+    return { activeId: first.id, items: [first] };
+  }
+}
+
+function saveStore(store, storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storage) return false;
+  try {
+    storage.setItem(STORAGE_KEY, JSON.stringify(store));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function loadDisplayPrefs(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+  const defaults = {
+    theme: 'auto', // 'auto' | 'light' | 'dark' | 'high-contrast'
+    fontSize: 'normal', // 'normal' | 'large' | 'xlarge'
+    readingSpacing: false,
+  };
+  if (!storage) return defaults;
+  try {
+    const raw = storage.getItem(PREFS_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    return {
+      theme: ['auto', 'light', 'dark', 'high-contrast'].includes(parsed.theme) ? parsed.theme : 'auto',
+      fontSize: ['normal', 'large', 'xlarge'].includes(parsed.fontSize) ? parsed.fontSize : 'normal',
+      readingSpacing: Boolean(parsed.readingSpacing),
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+function saveDisplayPrefs(
+  prefs,
+  storage = typeof localStorage !== 'undefined' ? localStorage : null
+) {
+  if (!storage) return false;
+  try {
+    storage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+
+/* === src/export/zip.js === */
+/**
+ * Minimal pure-JavaScript ZIP archive builder (Store method, CRC32).
+ * Zero external dependencies — works completely offline in browsers and Node.js.
+ */
+
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) {
+      c = (c & 1) !== 0 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function dosDateTime(date = new Date()) {
+  const year = Math.max(1980, date.getFullYear());
+  const dosTime =
+    ((date.getHours() & 0x1f) << 11) |
+    ((date.getMinutes() & 0x3f) << 5) |
+    ((date.getSeconds() >> 1) & 0x1f);
+  const dosDate =
+    (((year - 1980) & 0x7f) << 9) |
+    (((date.getMonth() + 1) & 0x0f) << 5) |
+    (date.getDate() & 0x1f);
+  return { dosTime, dosDate };
+}
+
+/**
+ * Create a ZIP archive Uint8Array from an array of { name: string, content: string | Uint8Array }.
+ */
+function createZip(entries) {
+  const encoder = new TextEncoder();
+  const { dosTime, dosDate } = dosDateTime();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const nameBytes = encoder.encode(entry.name);
+    const dataBytes =
+      entry.content instanceof Uint8Array ? entry.content : encoder.encode(String(entry.content));
+    const crc = crc32(dataBytes);
+    const size = dataBytes.length;
+
+    // Local file header (30 bytes + name)
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(localHeader.buffer);
+    lv.setUint32(0, 0x04034b50, true); // Local file header signature
+    lv.setUint16(4, 20, true); // Version needed to extract (2.0)
+    lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+    lv.setUint16(8, 0, true); // Compression method: 0 (store)
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true); // Extra field length
+    localHeader.set(nameBytes, 30);
+
+    localParts.push(localHeader, dataBytes);
+
+    // Central directory header (46 bytes + name)
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(centralHeader.buffer);
+    cv.setUint32(0, 0x02014b50, true); // Central file header signature
+    cv.setUint16(4, 20, true); // Version made by
+    cv.setUint16(6, 20, true); // Version needed
+    cv.setUint16(8, 0x0800, true); // UTF-8 flag
+    cv.setUint16(10, 0, true); // Store
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true); // Extra length
+    cv.setUint16(32, 0, true); // Comment length
+    cv.setUint16(34, 0, true); // Disk number
+    cv.setUint16(36, 0, true); // Internal attrs
+    cv.setUint32(38, 0, true); // External attrs
+    cv.setUint32(42, offset, true); // Relative offset of local header
+    centralHeader.set(nameBytes, 46);
+
+    centralParts.push(centralHeader);
+    offset += localHeader.length + dataBytes.length;
+  }
+
+  const centralStart = offset;
+  let centralSize = 0;
+  for (const part of centralParts) {
+    centralSize += part.length;
+  }
+
+  // End of central directory record (22 bytes)
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, centralStart, true);
+  ev.setUint16(20, 0, true);
+
+  const totalLength = offset + centralSize + eocd.length;
+  const output = new Uint8Array(totalLength);
+  let pos = 0;
+  for (const part of localParts) {
+    output.set(part, pos);
+    pos += part.length;
+  }
+  for (const part of centralParts) {
+    output.set(part, pos);
+    pos += part.length;
+  }
+  output.set(eocd, pos);
+  return output;
+}
+
+
+/* === src/export/docx.js === */
+
+
+
+function escapeXml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function paragraph(text, { style = '', bold = false, italic = false, color = '', spaceAfter = 120, spaceBefore = 0, shading = '' } = {}) {
+  const pPrParts = [];
+  if (style) pPrParts.push(`<w:pStyle w:val="${escapeXml(style)}"/>`);
+  if (shading) pPrParts.push(`<w:shd w:val="clear" w:color="auto" w:fill="${escapeXml(shading)}"/>`);
+  if (spaceBefore || spaceAfter) {
+    pPrParts.push(`<w:spacing w:before="${spaceBefore}" w:after="${spaceAfter}"/>`);
+  }
+  const pPr = pPrParts.length ? `<w:pPr>${pPrParts.join('')}</w:pPr>` : '';
+
+  const lines = String(text ?? '').split(/\r?\n/);
+  const runs = lines
+    .map((line, idx) => {
+      const rPrParts = [];
+      if (bold) rPrParts.push('<w:b/>');
+      if (italic) rPrParts.push('<w:i/>');
+      if (color) rPrParts.push(`<w:color w:val="${escapeXml(color)}"/>`);
+      const rPr = rPrParts.length ? `<w:rPr>${rPrParts.join('')}</w:rPr>` : '';
+      const br = idx > 0 ? '<w:br/>' : '';
+      return `<w:r>${rPr}${br}<w:t xml:space="preserve">${escapeXml(line)}</w:t></w:r>`;
+    })
+    .join('');
+
+  return `<w:p>${pPr}${runs}</w:p>`;
+}
+
+function labelledParagraph(label, value, { spaceAfter = 100 } = {}) {
+  return `<w:p><w:pPr><w:spacing w:after="${spaceAfter}"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}: </w:t></w:r><w:r><w:t xml:space="preserve">${escapeXml(value)}</w:t></w:r></w:p>`;
+}
+
+function tableCell(contentXml, { widthDxa = 2000, shading = '', header = false } = {}) {
+  const tcPrParts = [`<w:tcW w:w="${widthDxa}" w:type="dxa"/>`];
+  if (shading) {
+    tcPrParts.push(`<w:shd w:val="clear" w:color="auto" w:fill="${escapeXml(shading)}"/>`);
+  }
+  tcPrParts.push(
+    '<w:tcMar><w:top w:w="90" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tcMar>'
+  );
+  const inner = header
+    ? `<w:p><w:pPr><w:spacing w:after="0"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="1B365D"/></w:rPr><w:t xml:space="preserve">${escapeXml(contentXml)}</w:t></w:r></w:p>`
+    : contentXml;
+  return `<w:tc><w:tcPr>${tcPrParts.join('')}</w:tcPr>${inner}</w:tc>`;
+}
+
+function buildTable(headers, rows, colWidths) {
+  const tblPr = `<w:tblPr>
+    <w:tblW w:w="9600" w:type="dxa"/>
+    <w:tblBorders>
+      <w:top w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>
+      <w:left w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>
+      <w:bottom w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>
+      <w:right w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>
+      <w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+      <w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>
+    </w:tblBorders>
+    <w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+  </w:tblPr>`;
+
+  const tblGrid = `<w:tblGrid>${colWidths.map((w) => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`;
+
+  const headerRow = `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${headers
+    .map((h, i) => tableCell(h, { widthDxa: colWidths[i], shading: 'E8EFF7', header: true }))
+    .join('')}</w:tr>`;
+
+  const bodyRows = rows
+    .map((cells, rIdx) => {
+      const shade = rIdx % 2 === 1 ? 'F8FAFC' : '';
+      return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells
+        .map((cell, cIdx) => {
+          const xml =
+            typeof cell === 'string'
+              ? paragraph(cell, { spaceAfter: 0 })
+              : cell;
+          return tableCell(xml, { widthDxa: colWidths[cIdx], shading: shade });
+        })
+        .join('')}</w:tr>`;
+    })
+    .join('');
+
+  return `<w:tbl>${tblPr}${tblGrid}${headerRow}${bodyRows}</w:tbl>`;
+}
+
+function buildStylesXml() {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+        <w:sz w:val="22"/>
+        <w:szCs w:val="22"/>
+        <w:color w:val="1E293B"/>
+        <w:lang w:val="en-US"/>
+      </w:rPr>
+    </w:rPrDefault>
+  </w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Title">
+    <w:name w:val="Title"/>
+    <w:basedOn w:val="Normal"/>
+    <w:pPr><w:spacing w:before="0" w:after="80"/><w:keepNext/></w:pPr>
+    <w:rPr><w:b/><w:color w:val="1B365D"/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Subtitle">
+    <w:name w:val="Subtitle"/>
+    <w:basedOn w:val="Normal"/>
+    <w:pPr><w:spacing w:before="0" w:after="180"/><w:keepNext/></w:pPr>
+    <w:rPr><w:color w:val="334155"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Heading1">
+    <w:name w:val="heading 1"/>
+    <w:basedOn w:val="Normal"/>
+    <w:pPr><w:spacing w:before="280" w:after="120"/><w:keepNext/><w:outlineLvl w:val="0"/></w:pPr>
+    <w:rPr><w:b/><w:color w:val="1B365D"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Heading2">
+    <w:name w:val="heading 2"/>
+    <w:basedOn w:val="Normal"/>
+    <w:pPr><w:spacing w:before="220" w:after="80"/><w:keepNext/><w:outlineLvl w:val="1"/></w:pPr>
+    <w:rPr><w:b/><w:color w:val="1E40AF"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Heading3">
+    <w:name w:val="heading 3"/>
+    <w:basedOn w:val="Normal"/>
+    <w:pPr><w:spacing w:before="160" w:after="60"/><w:keepNext/><w:outlineLvl w:val="2"/></w:pPr>
+    <w:rPr><w:b/><w:color w:val="0F172A"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr>
+  </w:style>
+</w:styles>`;
+}
+
+/**
+ * Generate an accessible OOXML Word (.docx) Uint8Array for either a draft or completed assessment.
+ */
+function generateDocxBytes(assessment) {
+  const progress = computeProgress(assessment);
+  const unitName = getAssessmentDisplayName(assessment);
+  const isCompleted = assessment.status === 'completed';
+  const statusBanner = isCompleted
+    ? `STATUS: COMPLETED SELF-ASSESSMENT${assessment.completedAt ? ` (Completed ${assessment.completedAt.slice(0, 10)})` : ''}`
+    : `STATUS: DRAFT FOR REVIEW — IN PROGRESS (${progress.areasComplete} of ${progress.totalAreas} core areas and ${progress.audiencesComplete} of ${progress.totalAudiences} audiences answered)`;
+
+  const body = [];
+
+  body.push(paragraph(FRAMEWORK_META.title, { style: 'Title' }));
+  body.push(
+    paragraph(`${unitName} — ${isCompleted ? 'Completed Profile Report' : 'Draft Review Report'}`, {
+      style: 'Subtitle',
+    })
+  );
+  body.push(
+    paragraph(statusBanner, {
+      bold: true,
+      color: isCompleted ? '14532D' : '7C2D12',
+      shading: isCompleted ? 'DCFCE7' : 'FEF3C7',
+      spaceAfter: 180,
+    })
+  );
+
+  // 1. Assessment Details
+  body.push(paragraph('1. Assessment Details', { style: 'Heading1' }));
+  body.push(
+    buildTable(
+      ['Field', 'Details'],
+      [
+        ['Country, region or community', unitName],
+        ['Unit of assessment', formatUnitType(assessment.meta.unitType)],
+        ['Document status', isCompleted ? 'Completed' : 'Draft (in progress)'],
+        ['Assessment date', assessment.meta.assessmentDate || 'Not specified'],
+        ['Target horizon', assessment.meta.targetHorizon || '3 years'],
+        ['Participating organizations and readers', assessment.meta.participants || 'Not specified'],
+        ['Facilitator / contact', assessment.meta.facilitator || 'Not specified'],
+        ['Context notes', assessment.meta.contextNotes || 'None recorded'],
+        [
+          'Completion overview',
+          `${progress.areasComplete} of ${progress.totalAreas} core areas answered; ${progress.audiencesComplete} of ${progress.totalAudiences} audiences rated (${progress.percent}%).`,
+        ],
+      ],
+      [3000, 6600]
+    )
+  );
+  body.push(
+    paragraph(
+      'Note: This framework produces a profile, not a score. There is no overall total and no ranking between countries. Gaps between current stages and target stages are the starting point for discussing priorities.',
+      { italic: true, spaceBefore: 120, spaceAfter: 160 }
+    )
+  );
+
+  // Draft pending checklist
+  if (!isCompleted && (progress.incompleteAreas.length > 0 || progress.incompleteAudiences.length > 0)) {
+    body.push(paragraph('Items Still Pending Review (Draft Checklist)', { style: 'Heading2' }));
+    if (progress.incompleteAreas.length > 0) {
+      const pendingRows = progress.incompleteAreas.map(({ area, missing }) => [
+        `${area.code}. ${area.title}`,
+        area.groupFullTitle,
+        `Missing: ${missing}`,
+      ]);
+      body.push(buildTable(['Area', 'Group', 'Remaining'], pendingRows, [3600, 2600, 3400]));
+    }
+    if (progress.incompleteAudiences.length > 0) {
+      body.push(
+        labelledParagraph(
+          'Unrated audiences',
+          progress.incompleteAudiences.map((a) => a.name).join('; '),
+          { spaceAfter: 140 }
+        )
+      );
+    }
+  }
+
+  // 2. Profile Summary & Priority Gaps
+  body.push(paragraph('2. Profile Summary and Priority Gaps', { style: 'Heading1' }));
+
+  if (progress.priorityGaps.length > 0) {
+    body.push(paragraph('Areas with Gaps Between Current and Target Stage', { style: 'Heading2' }));
+    const gapRows = progress.priorityGaps.map((g) => [
+      `${g.area.code}. ${g.area.title}`,
+      formatStageLabel(String(g.current)),
+      formatStageLabel(String(g.target)),
+      `+${g.gap} stage${g.gap === 1 ? '' : 's'}`,
+      g.notes || '—',
+    ]);
+    body.push(
+      buildTable(['Area', 'Current stage', 'Target stage', 'Gap', 'Notes'], gapRows, [
+        2300, 1600, 1600, 1100, 3000,
+      ])
+    );
+  } else {
+    body.push(
+      paragraph('No positive numeric gaps between current and target stages have been recorded yet.')
+    );
+  }
+
+  if (progress.dontKnowAreas.length > 0) {
+    body.push(paragraph("Areas Marked 'Don't know' (Needs Follow-Up Evidence)", { style: 'Heading2' }));
+    for (const item of progress.dontKnowAreas) {
+      body.push(
+        labelledParagraph(
+          `${item.area.code}. ${item.area.title}`,
+          `Current: ${formatStageLabel(item.entry.current)} | Target: ${formatStageLabel(item.entry.target)}${item.entry.notes ? ` — ${item.entry.notes}` : ''}`
+        )
+      );
+    }
+  }
+
+  // 3. Detailed Group-by-Group Profile
+  body.push(paragraph('3. Detailed Self-Assessment by Group', { style: 'Heading1' }));
+
+  for (const group of GROUPS) {
+    body.push(paragraph(group.fullTitle, { style: 'Heading2' }));
+    const groupRows = group.areas.map((area) => {
+      const entry = assessment.areas[area.id] || { current: '', target: '', notes: '' };
+      const gap = computeAreaGap(entry);
+      const gapText = gap === null ? '—' : gap > 0 ? `+${gap}` : String(gap);
+      const curDesc = area.stages[entry.current] ? `\n${area.stages[entry.current]}` : '';
+      const tgtDesc = area.stages[entry.target] ? `\n${area.stages[entry.target]}` : '';
+
+      const currentCell =
+        paragraph(formatStageLabel(entry.current), { bold: true, spaceAfter: curDesc ? 40 : 0 }) +
+        (curDesc ? paragraph(area.stages[entry.current], { spaceAfter: 0 }) : '');
+      const targetCell =
+        paragraph(formatStageLabel(entry.target), { bold: true, spaceAfter: tgtDesc ? 40 : 0 }) +
+        (tgtDesc ? paragraph(area.stages[entry.target], { spaceAfter: 0 }) : '');
+
+      return [
+        paragraph(`${area.code}. ${area.title}`, { bold: true, spaceAfter: 0 }),
+        currentCell,
+        targetCell,
+        gapText,
+        entry.notes || '—',
+      ];
+    });
+
+    body.push(
+      buildTable(['Area', 'Current stage', 'Target stage', 'Gap', 'Evidence and notes'], groupRows, [
+        1800, 2500, 2500, 800, 2000,
+      ])
+    );
+  }
+
+  // 4. Audiences Served
+  body.push(paragraph('4. Audiences Served', { style: 'Heading1' }));
+  const audienceRows = AUDIENCES.map((aud) => {
+    const entry = assessment.audiences[aud.id] || { rating: '', notes: '' };
+    return [aud.name, formatAudienceRating(entry.rating), entry.notes || '—'];
+  });
+  body.push(buildTable(['Audience', 'How well served', 'Notes'], audienceRows, [3200, 1800, 4600]));
+
+  // 5. Agreed Priorities and Next Steps
+  body.push(paragraph('5. Agreed Priorities and Next Steps', { style: 'Heading1' }));
+  body.push(
+    labelledParagraph(
+      'Priority discussion summary',
+      assessment.priorities.summary || 'Not yet recorded.'
+    )
+  );
+  body.push(
+    labelledParagraph(
+      'Agreed next actions and responsibilities',
+      assessment.priorities.topActions || 'Not yet recorded.'
+    )
+  );
+  body.push(
+    labelledParagraph(
+      'Planned review date',
+      assessment.priorities.nextReviewDate || 'Not specified.'
+    )
+  );
+
+  // 6. Optional Framework Wording Feedback (from draft testing)
+  const feedbackItems = ALL_AREAS.filter((a) => assessment.areas[a.id]?.wordingFeedback?.trim());
+  if (feedbackItems.length > 0) {
+    body.push(paragraph('6. Suggested Wording Changes to the Draft Framework', { style: 'Heading1' }));
+    const fbRows = feedbackItems.map((area) => [
+      `${area.code}. ${area.title}`,
+      assessment.areas[area.id].wordingFeedback.trim(),
+    ]);
+    body.push(buildTable(['Area', 'Suggested rewording or comment'], fbRows, [3200, 6400]));
+  }
+
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${body.join('\n    ')}
+    <w:sectPr>
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+  const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+</Types>`;
+
+  const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+</Relationships>`;
+
+  const wordRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+  const coreXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <dc:title>${escapeXml(`${FRAMEWORK_META.title} — ${unitName}`)}</dc:title>
+  <dc:subject>${escapeXml(isCompleted ? 'Completed Self-Assessment Profile' : 'Draft Self-Assessment for Review')}</dc:subject>
+  <dc:creator>${escapeXml(assessment.meta.facilitator || 'Accessible Reading Self-Assessment Tool')}</dc:creator>
+  <dcterms:created xsi:type="dcterms:W3CDTF">${escapeXml(assessment.createdAt || new Date().toISOString())}</dcterms:created>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">${escapeXml(assessment.updatedAt || new Date().toISOString())}</dcterms:modified>
+</cp:coreProperties>`;
+
+  return createZip([
+    { name: '[Content_Types].xml', content: contentTypesXml },
+    { name: '_rels/.rels', content: relsXml },
+    { name: 'word/document.xml', content: documentXml },
+    { name: 'word/styles.xml', content: buildStylesXml() },
+    { name: 'word/_rels/document.xml.rels', content: wordRelsXml },
+    { name: 'docProps/core.xml', content: coreXml },
+  ]);
+}
+
+
+/* === src/export/htmlReport.js === */
+
+
+function nl2br(str) {
+  return escapeHtml(str).replace(/\r?\n/g, '<br>');
+}
+
+function renderStageMeter(current, target) {
+  const curNum = Number(current);
+  const tgtNum = Number(target);
+  const cells = [1, 2, 3, 4, 5]
+    .map((n) => {
+      const isCur = curNum === n;
+      const isTgt = tgtNum === n;
+      const inGap = curNum > 0 && tgtNum > curNum && n > curNum && n < tgtNum;
+      let cls = 'step';
+      let mark = String(n);
+      if (isCur && isTgt) {
+        cls += ' step-both';
+        mark = `${n} (C/T)`;
+      } else if (isCur) {
+        cls += ' step-current';
+        mark = `${n} (Current)`;
+      } else if (isTgt) {
+        cls += ' step-target';
+        mark = `${n} (Target)`;
+      } else if (inGap) {
+        cls += ' step-gap';
+      }
+      return `<span class="${cls}">${mark}</span>`;
+    })
+    .join('');
+
+  return `<div class="meter" aria-hidden="true">${cells}</div>`;
+}
+
+/**
+ * Generates a fully self-contained, offline, WCAG AAA accessible HTML review report.
+ */
+function generateHtmlReport(assessment) {
+  const progress = computeProgress(assessment);
+  const unitName = getAssessmentDisplayName(assessment);
+  const isCompleted = assessment.status === 'completed';
+  const docTitle = `${FRAMEWORK_META.title} — ${unitName} (${isCompleted ? 'Completed' : 'Draft'})`;
+
+  const feedbackItems = ALL_AREAS.filter((a) => assessment.areas[a.id]?.wordingFeedback?.trim());
+
+  const pendingHtml =
+    !isCompleted && (progress.incompleteAreas.length > 0 || progress.incompleteAudiences.length > 0)
+      ? `<section id="pending" aria-labelledby="pending-heading" class="callout callout-draft">
+          <h2 id="pending-heading">Items Still To Complete (Draft Checklist)</h2>
+          <p>This document is an offline draft exported for review. The following items still need consensus ratings:</p>
+          ${
+            progress.incompleteAreas.length > 0
+              ? `<h3>Core Areas Pending (${progress.incompleteAreas.length})</h3>
+                 <ul>
+                   ${progress.incompleteAreas
+                     .map(
+                       ({ area, missing }) =>
+                         `<li><strong>${escapeHtml(area.code)}. ${escapeHtml(area.title)}</strong> (${escapeHtml(area.groupFullTitle)}) — missing ${escapeHtml(missing)}</li>`
+                     )
+                     .join('')}
+                 </ul>`
+              : ''
+          }
+          ${
+            progress.incompleteAudiences.length > 0
+              ? `<h3>Audiences Pending (${progress.incompleteAudiences.length})</h3>
+                 <ul>
+                   ${progress.incompleteAudiences.map((a) => `<li>${escapeHtml(a.name)}</li>`).join('')}
+                 </ul>`
+              : ''
+          }
+        </section>`
+      : '';
+
+  const gapsTableHtml =
+    progress.priorityGaps.length > 0
+      ? `<table>
+          <caption>Core areas with a gap between current stage and target stage, ordered from largest gap to smallest</caption>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Current Stage</th>
+              <th scope="col">Target Stage</th>
+              <th scope="col">Gap</th>
+              <th scope="col">Visual Profile (1 to 5)</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${progress.priorityGaps
+              .map(
+                (g) => `<tr>
+                  <th scope="row">${escapeHtml(g.area.code)}. ${escapeHtml(g.area.title)}</th>
+                  <td>${escapeHtml(formatStageLabel(String(g.current)))}</td>
+                  <td>${escapeHtml(formatStageLabel(String(g.target)))}</td>
+                  <td><strong>+${g.gap} stage${g.gap === 1 ? '' : 's'}</strong></td>
+                  <td>${renderStageMeter(g.current, g.target)}</td>
+                  <td>${g.notes ? nl2br(g.notes) : '—'}</td>
+                </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>`
+      : '<p>No positive gaps between current and target stages are currently recorded.</p>';
+
+  const dontKnowHtml =
+    progress.dontKnowAreas.length > 0
+      ? `<h3>Areas Marked &ldquo;Don&apos;t know&rdquo; (Information Needed)</h3>
+         <ul>
+           ${progress.dontKnowAreas
+             .map(
+               ({ area, entry }) =>
+                 `<li><strong>${escapeHtml(area.code)}. ${escapeHtml(area.title)}</strong>: Current = ${escapeHtml(formatStageLabel(entry.current))}, Target = ${escapeHtml(formatStageLabel(entry.target))}${entry.notes ? ` — ${escapeHtml(entry.notes)}` : ''}</li>`
+             )
+             .join('')}
+         </ul>`
+      : '';
+
+  const groupsHtml = GROUPS.map((group) => {
+    const rows = group.areas
+      .map((area) => {
+        const entry = assessment.areas[area.id] || { current: '', target: '', notes: '' };
+        const gap = computeAreaGap(entry);
+        const gapLabel =
+          gap === null
+            ? 'Not applicable'
+            : gap > 0
+              ? `+${gap} stage${gap === 1 ? '' : 's'}`
+              : gap === 0
+                ? 'No gap (0)'
+                : `${gap} stage${gap === -1 ? '' : 's'}`;
+        const curStatement = area.stages[entry.current] || '';
+        const tgtStatement = area.stages[entry.target] || '';
+
+        return `<tr>
+          <th scope="row">${escapeHtml(area.code)}. ${escapeHtml(area.title)}</th>
+          <td>
+            <strong>${escapeHtml(formatStageLabel(entry.current))}</strong>
+            ${curStatement ? `<p class="stage-desc">${escapeHtml(curStatement)}</p>` : ''}
+          </td>
+          <td>
+            <strong>${escapeHtml(formatStageLabel(entry.target))}</strong>
+            ${tgtStatement ? `<p class="stage-desc">${escapeHtml(tgtStatement)}</p>` : ''}
+          </td>
+          <td>
+            <span>${escapeHtml(gapLabel)}</span>
+            ${renderStageMeter(entry.current, entry.target)}
+          </td>
+          <td>${entry.notes ? nl2br(entry.notes) : '—'}</td>
+        </tr>`;
+      })
+      .join('');
+
+    return `<section id="${escapeHtml(group.id)}" aria-labelledby="${escapeHtml(group.id)}-heading">
+      <h3 id="${escapeHtml(group.id)}-heading">${escapeHtml(group.fullTitle)}</h3>
+      <table>
+        <caption>${escapeHtml(group.fullTitle)} — current stage, target stage, gap, and evidence notes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Current Stage</th>
+            <th scope="col">Target Stage (${escapeHtml(assessment.meta.targetHorizon || '3 years')})</th>
+            <th scope="col">Gap</th>
+            <th scope="col">Evidence &amp; Notes</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </section>`;
+  }).join('\n');
+
+  const audiencesRowsHtml = AUDIENCES.map((aud) => {
+    const entry = assessment.audiences[aud.id] || { rating: '', notes: '' };
+    return `<tr>
+      <th scope="row">${escapeHtml(aud.name)}</th>
+      <td><strong>${escapeHtml(formatAudienceRating(entry.rating))}</strong></td>
+      <td>${entry.notes ? nl2br(entry.notes) : '—'}</td>
+    </tr>`;
+  }).join('');
+
+  const wordingFeedbackHtml =
+    feedbackItems.length > 0
+      ? `<section id="wording-feedback" aria-labelledby="wording-heading">
+          <h2 id="wording-heading">6. Suggested Wording Changes to the Draft Framework</h2>
+          <table>
+            <caption>Group feedback on draft framework statements</caption>
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Suggested Rewording or Comment</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${feedbackItems
+                .map(
+                  (area) => `<tr>
+                    <th scope="row">${escapeHtml(area.code)}. ${escapeHtml(area.title)}</th>
+                    <td>${nl2br(assessment.areas[area.id].wordingFeedback)}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </section>`
+      : '';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(docTitle)}</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #334155;
+      --border: #94a3b8;
+      --accent: #1b365d;
+      --accent-soft: #e8eff7;
+      --draft-bg: #fef3c7;
+      --draft-border: #92400e;
+      --done-bg: #dcfce7;
+      --done-border: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+    .container {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { color: var(--accent); margin: 0 0 0.25rem; font-size: 1.85rem; line-height: 1.25; }
+    .subtitle { margin: 0 0 1rem; font-size: 1.15rem; color: var(--muted); }
+    h2 { color: var(--accent); margin: 2rem 0 0.75rem; font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+    h3 { color: #1e3a8a; margin: 1.4rem 0 0.5rem; font-size: 1.15rem; }
+    .status-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 0.4rem;
+      border: 2px solid;
+      font-weight: 700;
+      margin: 0.75rem 0;
+    }
+    .status-draft { background: var(--draft-bg); border-color: var(--draft-border); color: #451a03; }
+    .status-completed { background: var(--done-bg); border-color: var(--done-border); color: #052e16; }
+    .callout {
+      padding: 1rem 1.25rem;
+      border-radius: 0.4rem;
+      border-left: 5px solid var(--accent);
+      background: var(--surface);
+      margin: 1.25rem 0;
+    }
+    .callout-draft { background: var(--draft-bg); border-left-color: var(--draft-border); }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .toc h2 { margin-top: 0; border-bottom: none; font-size: 1.1rem; }
+    .toc ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    .toc li { margin: 0.25rem 0; }
+    a { color: #1d4ed8; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    .toolbar { margin: 1rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .print-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 0.35rem;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    .stage-desc { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--muted); }
+    .meter { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-top: 0.35rem; font-size: 0.75rem; }
+    .step { border: 1px solid var(--border); border-radius: 0.2rem; padding: 0.1rem 0.35rem; background: #fff; color: var(--muted); }
+    .step-current { background: #1b365d; color: #fff; border-color: #1b365d; font-weight: 700; }
+    .step-target { background: #0f766e; color: #fff; border-color: #0f766e; font-weight: 700; }
+    .step-both { background: #4338ca; color: #fff; border-color: #4338ca; font-weight: 700; }
+    .step-gap { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+    dl.meta-grid {
+      display: grid;
+      grid-template-columns: minmax(12rem, 16rem) 1fr;
+      gap: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 0.4rem;
+      background: var(--surface);
+    }
+    dl.meta-grid dt { font-weight: 700; color: var(--accent); }
+    dl.meta-grid dd { margin: 0; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    @media (max-width: 48rem) {
+      dl.meta-grid { grid-template-columns: 1fr; }
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { position: absolute; left: -9999px; }
+      tr { border: 1px solid var(--border); margin-bottom: 0.75rem; padding: 0.5rem; }
+      th, td { border: none; padding: 0.3rem 0; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { font-size: 10.5pt; }
+      .container { max-width: none; padding: 0; }
+      h2, h3 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="container">
+    <header>
+      <h1>${escapeHtml(FRAMEWORK_META.title)}</h1>
+      <p class="subtitle">${escapeHtml(unitName)} — ${isCompleted ? 'Completed Profile Report' : 'Draft Review Report'}</p>
+      <div class="status-banner ${isCompleted ? 'status-completed' : 'status-draft'}" role="note">
+        ${
+          isCompleted
+            ? `Completed Self-Assessment${assessment.completedAt ? ` (${escapeHtml(assessment.completedAt.slice(0, 10))})` : ''}`
+            : `DRAFT FOR REVIEW — In progress (${progress.areasComplete} of ${progress.totalAreas} core areas and ${progress.audiencesComplete} of ${progress.totalAudiences} audiences completed)`
+        }
+      </div>
+      <div class="toolbar no-print">
+        <button type="button" class="print-btn" onclick="window.print()">Print or Save as PDF</button>
+      </div>
+    </header>
+
+    <nav class="toc no-print" aria-label="Report sections">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#details">1. Assessment Details</a></li>
+        ${pendingHtml ? '<li><a href="#pending">Items Still To Complete (Draft Checklist)</a></li>' : ''}
+        <li><a href="#profile">2. Profile Summary and Priority Gaps</a></li>
+        <li><a href="#detailed">3. Detailed Self-Assessment by Group</a></li>
+        <li><a href="#audiences">4. Audiences Served</a></li>
+        <li><a href="#priorities">5. Agreed Priorities and Next Steps</a></li>
+        ${feedbackItems.length > 0 ? '<li><a href="#wording-feedback">6. Suggested Wording Changes</a></li>' : ''}
+      </ul>
+    </nav>
+
+    <main id="main-content">
+      <section id="details" aria-labelledby="details-heading">
+        <h2 id="details-heading">1. Assessment Details</h2>
+        <dl class="meta-grid">
+          <dt>Country, region or community</dt>
+          <dd>${escapeHtml(unitName)}</dd>
+          <dt>Unit of assessment</dt>
+          <dd>${escapeHtml(formatUnitType(assessment.meta.unitType))}</dd>
+          <dt>Status</dt>
+          <dd>${isCompleted ? 'Completed' : 'Draft (in progress)'}</dd>
+          <dt>Assessment date</dt>
+          <dd>${escapeHtml(assessment.meta.assessmentDate || 'Not specified')}</dd>
+          <dt>Target horizon</dt>
+          <dd>${escapeHtml(assessment.meta.targetHorizon || '3 years')}</dd>
+          <dt>Participating group</dt>
+          <dd>${assessment.meta.participants ? nl2br(assessment.meta.participants) : 'Not specified'}</dd>
+          <dt>Facilitator / contact</dt>
+          <dd>${escapeHtml(assessment.meta.facilitator || 'Not specified')}</dd>
+          <dt>Context notes</dt>
+          <dd>${assessment.meta.contextNotes ? nl2br(assessment.meta.contextNotes) : 'None recorded'}</dd>
+          <dt>Completion overview</dt>
+          <dd>${progress.areasComplete} of ${progress.totalAreas} core areas and ${progress.audiencesComplete} of ${progress.totalAudiences} audiences answered (${progress.percent}%).</dd>
+        </dl>
+        <div class="callout">
+          <strong>About this profile:</strong> This framework produces a shared profile, not a score. There is no overall total and no ranking between countries. The gaps between current stages and target stages are the starting point for discussing priorities.
+        </div>
+      </section>
+
+      ${pendingHtml}
+
+      <section id="profile" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">2. Profile Summary and Priority Gaps</h2>
+        ${gapsTableHtml}
+        ${dontKnowHtml}
+      </section>
+
+      <section id="detailed" aria-labelledby="detailed-heading">
+        <h2 id="detailed-heading">3. Detailed Self-Assessment by Group</h2>
+        ${groupsHtml}
+      </section>
+
+      <section id="audiences" aria-labelledby="audiences-heading">
+        <h2 id="audiences-heading">4. Audiences Served</h2>
+        <table>
+          <caption>How well different reader audiences are currently served</caption>
+          <thead>
+            <tr>
+              <th scope="col">Audience</th>
+              <th scope="col">How well served</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${audiencesRowsHtml}
+          </tbody>
+        </table>
+      </section>
+
+      <section id="priorities" aria-labelledby="priorities-heading">
+        <h2 id="priorities-heading">5. Agreed Priorities and Next Steps</h2>
+        <h3>Priority Discussion Summary</h3>
+        <p>${assessment.priorities.summary ? nl2br(assessment.priorities.summary) : 'Not yet recorded.'}</p>
+        <h3>Agreed Next Actions and Responsibilities</h3>
+        <p>${assessment.priorities.topActions ? nl2br(assessment.priorities.topActions) : 'Not yet recorded.'}</p>
+        <h3>Planned Review Date</h3>
+        <p>${escapeHtml(assessment.priorities.nextReviewDate || 'Not specified.')}</p>
+      </section>
+
+      ${wordingFeedbackHtml}
+    </main>
+
+    <footer>
+      <p>Generated offline from the Accessible Reading Self-Assessment Framework (${escapeHtml(FRAMEWORK_META.subtitle)}). Last updated: ${escapeHtml((assessment.updatedAt || '').slice(0, 10))}.</p>
+    </footer>
+  </div>
+</body>
+</html>`;
+}
+
+
+/* === src/export/markdown.js === */
+
+
+function mdCell(text) {
+  return String(text ?? '—')
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n/g, ' ');
+}
+
+function generateMarkdownReport(assessment) {
+  const progress = computeProgress(assessment);
+  const unitName = getAssessmentDisplayName(assessment);
+  const isCompleted = assessment.status === 'completed';
+
+  const lines = [];
+  lines.push(`# ${FRAMEWORK_META.title}`);
+  lines.push(`**${unitName}** — ${isCompleted ? 'Completed Profile Report' : 'Draft Review Report'}`);
+  lines.push('');
+  lines.push(
+    isCompleted
+      ? `> **Status:** Completed${assessment.completedAt ? ` (${assessment.completedAt.slice(0, 10)})` : ''}`
+      : `> **Status:** DRAFT FOR REVIEW — In progress (${progress.areasComplete}/${progress.totalAreas} core areas and ${progress.audiencesComplete}/${progress.totalAudiences} audiences answered, ${progress.percent}%)`
+  );
+  lines.push('');
+
+  lines.push('## 1. Assessment Details');
+  lines.push('');
+  lines.push(`- **Country, region or community:** ${unitName}`);
+  lines.push(`- **Unit of assessment:** ${formatUnitType(assessment.meta.unitType)}`);
+  lines.push(`- **Assessment date:** ${assessment.meta.assessmentDate || 'Not specified'}`);
+  lines.push(`- **Target horizon:** ${assessment.meta.targetHorizon || '3 years'}`);
+  lines.push(`- **Participating group:** ${assessment.meta.participants || 'Not specified'}`);
+  lines.push(`- **Facilitator / contact:** ${assessment.meta.facilitator || 'Not specified'}`);
+  if (assessment.meta.contextNotes) {
+    lines.push(`- **Context notes:** ${assessment.meta.contextNotes}`);
+  }
+  lines.push('');
+  lines.push(
+    '_Note: This framework produces a profile, not a score. There is no overall total and no ranking between countries._'
+  );
+  lines.push('');
+
+  if (!isCompleted && (progress.incompleteAreas.length > 0 || progress.incompleteAudiences.length > 0)) {
+    lines.push('## Items Still To Complete (Draft Checklist)');
+    lines.push('');
+    for (const { area, missing } of progress.incompleteAreas) {
+      lines.push(`- [ ] **${area.code}. ${area.title}** (${area.groupFullTitle}) — missing ${missing}`);
+    }
+    for (const aud of progress.incompleteAudiences) {
+      lines.push(`- [ ] Audience: **${aud.name}** — not yet rated`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## 2. Profile Summary and Priority Gaps');
+  lines.push('');
+  if (progress.priorityGaps.length > 0) {
+    lines.push('| Area | Current Stage | Target Stage | Gap | Notes |');
+    lines.push('| --- | --- | --- | --- | --- |');
+    for (const g of progress.priorityGaps) {
+      lines.push(
+        `| ${mdCell(`${g.area.code}. ${g.area.title}`)} | ${mdCell(formatStageLabel(String(g.current)))} | ${mdCell(formatStageLabel(String(g.target)))} | +${g.gap} | ${mdCell(g.notes || '—')} |`
+      );
+    }
+  } else {
+    lines.push('No positive numeric gaps between current and target stages are recorded yet.');
+  }
+  lines.push('');
+
+  if (progress.dontKnowAreas.length > 0) {
+    lines.push("### Areas Marked \"Don't know\" (Follow-up Needed)");
+    lines.push('');
+    for (const { area, entry } of progress.dontKnowAreas) {
+      lines.push(
+        `- **${area.code}. ${area.title}** — Current: ${formatStageLabel(entry.current)}; Target: ${formatStageLabel(entry.target)}${entry.notes ? ` (${entry.notes})` : ''}`
+      );
+    }
+    lines.push('');
+  }
+
+  lines.push('## 3. Detailed Self-Assessment by Group');
+  lines.push('');
+  for (const group of GROUPS) {
+    lines.push(`### ${group.fullTitle}`);
+    lines.push('');
+    for (const area of group.areas) {
+      const entry = assessment.areas[area.id] || { current: '', target: '', notes: '' };
+      const gap = computeAreaGap(entry);
+      const gapText = gap === null ? 'N/A' : gap > 0 ? `+${gap} stage(s)` : `${gap}`;
+      lines.push(`#### ${area.code}. ${area.title}`);
+      lines.push(
+        `- **Current stage:** ${formatStageLabel(entry.current)}${area.stages[entry.current] ? ` — ${area.stages[entry.current]}` : ''}`
+      );
+      lines.push(
+        `- **Target stage (${assessment.meta.targetHorizon || '3 years'}):** ${formatStageLabel(entry.target)}${area.stages[entry.target] ? ` — ${area.stages[entry.target]}` : ''}`
+      );
+      lines.push(`- **Gap:** ${gapText}`);
+      if (entry.notes) {
+        lines.push(`- **Evidence & notes:** ${entry.notes}`);
+      }
+      lines.push('');
+    }
+  }
+
+  lines.push('## 4. Audiences Served');
+  lines.push('');
+  lines.push('| Audience | How well served | Notes |');
+  lines.push('| --- | --- | --- |');
+  for (const aud of AUDIENCES) {
+    const entry = assessment.audiences[aud.id] || { rating: '', notes: '' };
+    lines.push(
+      `| ${mdCell(aud.name)} | ${mdCell(formatAudienceRating(entry.rating))} | ${mdCell(entry.notes || '—')} |`
+    );
+  }
+  lines.push('');
+
+  lines.push('## 5. Agreed Priorities and Next Steps');
+  lines.push('');
+  lines.push(`- **Priority discussion summary:** ${assessment.priorities.summary || 'Not yet recorded.'}`);
+  lines.push(`- **Agreed next actions:** ${assessment.priorities.topActions || 'Not yet recorded.'}`);
+  lines.push(`- **Planned review date:** ${assessment.priorities.nextReviewDate || 'Not specified.'}`);
+  lines.push('');
+
+  const feedbackItems = ALL_AREAS.filter((a) => assessment.areas[a.id]?.wordingFeedback?.trim());
+  if (feedbackItems.length > 0) {
+    lines.push('## 6. Suggested Wording Changes to the Draft Framework');
+    lines.push('');
+    for (const area of feedbackItems) {
+      lines.push(`- **${area.code}. ${area.title}:** ${assessment.areas[area.id].wordingFeedback.trim()}`);
+    }
+    lines.push('');
+  }
+
+  return lines.join('\n');
+}
+
+
+/* === src/ui/render.js === */
+
+
+function formatTime(isoString) {
+  if (!isoString) return '';
+  try {
+    const d = new Date(isoString);
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch {
+    return '';
+  }
+}
+
+function formatDateShort(isoString) {
+  if (!isoString) return '';
+  return isoString.slice(0, 10);
+}
+
+function renderStageBar(current, target) {
+  const curNum = Number(current);
+  const tgtNum = Number(target);
+  return `<div class="stage-bar" aria-hidden="true">
+    ${[1, 2, 3, 4, 5]
+      .map((n) => {
+        const isCur = curNum === n;
+        const isTgt = tgtNum === n;
+        const inGap = curNum > 0 && tgtNum > curNum && n > curNum && n < tgtNum;
+        let cls = 'stage-bar-cell';
+        let label = String(n);
+        if (isCur && isTgt) {
+          cls += ' is-both';
+          label = `${n} C/T`;
+        } else if (isCur) {
+          cls += ' is-current';
+          label = `${n} Cur`;
+        } else if (isTgt) {
+          cls += ' is-target';
+          label = `${n} Tgt`;
+        } else if (inGap) {
+          cls += ' is-gap';
+        }
+        return `<span class="${cls}">${label}</span>`;
+      })
+      .join('')}
+  </div>`;
+}
+
+function renderHeader(assessment, progress, prefs, uiState) {
+  const displayName = getAssessmentDisplayName(assessment);
+  const isCompleted = assessment.status === 'completed';
+  const savedTime = formatTime(assessment.updatedAt);
+
+  return `
+    <div class="header-inner">
+      <div class="header-brand">
+        <p class="eyebrow">DAISY Regional Networks — Self-Assessment Tool</p>
+        <h1 class="site-title">${escapeHtml(FRAMEWORK_META.title)}</h1>
+        <div class="header-meta" aria-label="Current assessment status">
+          <span class="meta-chip meta-name"><strong>Assessment:</strong> ${escapeHtml(displayName)}</span>
+          <span class="status-badge ${isCompleted ? 'status-completed' : 'status-draft'}">
+            ${isCompleted ? 'Completed' : 'Draft in progress'}
+          </span>
+          <span class="meta-chip" id="autosave-indicator">
+            ${savedTime ? `Saved locally at ${escapeHtml(savedTime)}` : 'Auto-saves locally'}
+          </span>
+          <span class="meta-chip">${progress.percent}% answered (${progress.completedItems}/${progress.totalItems})</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-action="toggle-display-panel"
+          aria-expanded="${uiState.displayPanelOpen ? 'true' : 'false'}"
+          aria-controls="display-prefs-panel"
+        >
+          Display &amp; Accessibility
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-action="download-json"
+        >
+          Save File (.json)
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-action="navigate"
+          data-section="export"
+        >
+          ${isCompleted ? 'Export Completed Report' : 'Export Draft / Resume'}
+        </button>
+      </div>
+    </div>
+
+    <section
+      id="display-prefs-panel"
+      class="display-panel"
+      aria-label="Display and accessibility preferences"
+      ${uiState.displayPanelOpen ? '' : 'hidden'}
+    >
+      <div class="display-panel-grid">
+        <fieldset class="pref-group">
+          <legend>Color theme</legend>
+          <div class="pref-options">
+            ${[
+              { value: 'auto', label: 'System default' },
+              { value: 'light', label: 'Light' },
+              { value: 'dark', label: 'Dark' },
+              { value: 'high-contrast', label: 'High contrast' },
+            ]
+              .map(
+                (opt) => `
+                <label class="pill-choice ${prefs.theme === opt.value ? 'is-selected' : ''}">
+                  <input type="radio" name="pref-theme" value="${opt.value}" data-pref="theme" ${prefs.theme === opt.value ? 'checked' : ''}>
+                  <span>${opt.label}</span>
+                </label>`
+              )
+              .join('')}
+          </div>
+        </fieldset>
+
+        <fieldset class="pref-group">
+          <legend>Text size</legend>
+          <div class="pref-options">
+            ${[
+              { value: 'normal', label: 'Standard' },
+              { value: 'large', label: 'Large' },
+              { value: 'xlarge', label: 'Extra large' },
+            ]
+              .map(
+                (opt) => `
+                <label class="pill-choice ${prefs.fontSize === opt.value ? 'is-selected' : ''}">
+                  <input type="radio" name="pref-fontSize" value="${opt.value}" data-pref="fontSize" ${prefs.fontSize === opt.value ? 'checked' : ''}>
+                  <span>${opt.label}</span>
+                </label>`
+              )
+              .join('')}
+          </div>
+        </fieldset>
+
+        <div class="pref-group">
+          <span class="pref-label-heading">Reading comfort</span>
+          <label class="checkbox-choice">
+            <input type="checkbox" data-pref="readingSpacing" ${prefs.readingSpacing ? 'checked' : ''}>
+            <span>Wider letter &amp; line spacing</span>
+          </label>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderSidebarNav(assessment, progress, activeSection) {
+  const groupCountMap = Object.fromEntries(
+    progress.groupProgress.map((gp) => [gp.groupId, `${gp.done}/${gp.total}`])
+  );
+
+  return `
+    <div class="nav-progress" aria-label="Overall progress">
+      <div class="nav-progress-header">
+        <span class="nav-progress-title">Overall Progress</span>
+        <span class="nav-progress-pct">${progress.percent}%</span>
+      </div>
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Assessment completion"
+        aria-valuemin="0"
+        aria-valuemax="${progress.totalItems}"
+        aria-valuenow="${progress.completedItems}"
+        aria-valuetext="${progress.completedItems} of ${progress.totalItems} items answered (${progress.percent}%)"
+      >
+        <div class="progress-fill" style="width: ${progress.percent}%"></div>
+      </div>
+      <p class="nav-progress-sub">
+        ${progress.areasComplete}/${progress.totalAreas} core areas · ${progress.audiencesComplete}/${progress.totalAudiences} audiences
+      </p>
+    </div>
+
+    <ul class="nav-list">
+      ${NAV_SECTIONS.map((sec) => {
+        const isCurrent = sec.id === activeSection;
+        let badge = '';
+        if (sec.id === 'setup') {
+          badge = progress.hasUnitName ? 'Named' : 'Needed';
+        } else if (sec.kind === 'group') {
+          badge = groupCountMap[sec.id] || '';
+        } else if (sec.id === 'audiences') {
+          badge = `${progress.audiencesComplete}/${progress.totalAudiences}`;
+        } else if (sec.id === 'profile' && progress.priorityGaps.length > 0) {
+          badge = `${progress.priorityGaps.length} gaps`;
+        }
+        return `
+          <li>
+            <button
+              type="button"
+              class="nav-btn ${isCurrent ? 'is-active' : ''}"
+              data-action="navigate"
+              data-section="${escapeHtml(sec.id)}"
+              ${isCurrent ? 'aria-current="page"' : ''}
+            >
+              <span class="nav-btn-label">${escapeHtml(sec.label)}</span>
+              ${badge ? `<span class="nav-btn-badge">${escapeHtml(badge)}</span>` : ''}
+            </button>
+          </li>`;
+      }).join('')}
+    </ul>
+  `;
+}
+
+function renderSectionPager(activeSection) {
+  const idx = NAV_SECTIONS.findIndex((s) => s.id === activeSection);
+  const prev = idx > 0 ? NAV_SECTIONS[idx - 1] : null;
+  const next = idx >= 0 && idx < NAV_SECTIONS.length - 1 ? NAV_SECTIONS[idx + 1] : null;
+
+  return `
+    <nav class="section-pager" aria-label="Step navigation">
+      <div>
+        ${
+          prev
+            ? `<button type="button" class="btn btn-secondary" data-action="navigate" data-section="${escapeHtml(prev.id)}">
+                &larr; Previous: ${escapeHtml(prev.shortLabel)}
+              </button>`
+            : ''
+        }
+      </div>
+      <div>
+        ${
+          next
+            ? `<button type="button" class="btn btn-primary" data-action="navigate" data-section="${escapeHtml(next.id)}">
+                Next: ${escapeHtml(next.shortLabel)} &rarr;
+              </button>`
+            : ''
+        }
+      </div>
+    </nav>
+  `;
+}
+
+function renderSetupSection(assessment, progress, store) {
+  return `
+    <section aria-labelledby="section-heading">
+      <h2 id="section-heading" tabindex="-1">Setup &amp; Context</h2>
+      <p class="section-intro">
+        ${escapeHtml(FRAMEWORK_META.intro)}
+      </p>
+
+      <div class="callout callout-info">
+        <h3 class="callout-title">How this tool works (and how to return later)</h3>
+        <ul class="compact-list">
+          <li><strong>Automatic saving:</strong> Every change saves immediately in this browser. You can close this page and return later to continue right where you left off.</li>
+          <li><strong>Works offline:</strong> Once loaded, this tool works without an internet connection, and you can download a <strong>Save File (.json)</strong> anytime to move your work between devices or share with colleagues.</li>
+          <li><strong>Profile, not a score:</strong> For each of the 16 core areas (17 rows including 7a and 7b), agree a <strong>Current stage</strong> and a <strong>Target stage</strong> (typically 3 years from now).</li>
+        </ul>
+      </div>
+
+      ${
+        store.items.length > 1
+          ? `<div class="callout">
+              <p>You have <strong>${store.items.length}</strong> saved assessments in this browser. <button type="button" class="btn-link" data-action="navigate" data-section="export">Switch or manage saved assessments</button>.</p>
+            </div>`
+          : ''
+      }
+
+      <div class="card form-card">
+        <h3>Assessment Details</h3>
+
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="meta-unitName">Country, region, or language community <span class="req-hint">(required for completion)</span></label>
+            <input
+              type="text"
+              id="meta-unitName"
+              data-meta="unitName"
+              value="${escapeHtml(assessment.meta.unitName)}"
+              placeholder="For example: Kenya, State of Kerala, or Swahili language community"
+              autocomplete="country-name"
+            >
+          </div>
+
+          <div class="field">
+            <label for="meta-unitType">Unit of assessment</label>
+            <select id="meta-unitType" data-meta="unitType">
+              ${UNIT_TYPES.map(
+                (u) =>
+                  `<option value="${u.value}" ${assessment.meta.unitType === u.value ? 'selected' : ''}>${escapeHtml(u.label)}</option>`
+              ).join('')}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="meta-assessmentDate">Assessment date</label>
+            <input
+              type="date"
+              id="meta-assessmentDate"
+              data-meta="assessmentDate"
+              value="${escapeHtml(assessment.meta.assessmentDate)}"
+            >
+          </div>
+
+          <div class="field">
+            <label for="meta-targetHorizon">Target stage horizon</label>
+            <input
+              type="text"
+              id="meta-targetHorizon"
+              data-meta="targetHorizon"
+              value="${escapeHtml(assessment.meta.targetHorizon)}"
+              placeholder="3 years"
+            >
+            <p class="field-hint">The framework defaults to three years from now.</p>
+          </div>
+
+          <div class="field">
+            <label for="meta-facilitator">Facilitator or contact person (optional)</label>
+            <input
+              type="text"
+              id="meta-facilitator"
+              data-meta="facilitator"
+              value="${escapeHtml(assessment.meta.facilitator)}"
+              placeholder="Name, organization, or email"
+            >
+          </div>
+
+          <div class="field field-wide">
+            <label for="meta-participants">Participating group members and organizations</label>
+            <textarea
+              id="meta-participants"
+              rows="3"
+              data-meta="participants"
+              placeholder="List participating disabled people's organizations, print-disabled readers, authorized entities, libraries, producers, education ministry, publishers, and funders."
+            >${escapeHtml(assessment.meta.participants)}</textarea>
+          </div>
+
+          <div class="field field-wide">
+            <label for="meta-contextNotes">Background or workshop context notes (optional)</label>
+            <textarea
+              id="meta-contextNotes"
+              rows="3"
+              data-meta="contextNotes"
+              placeholder="Any scope notes, languages covered, or workshop context."
+            >${escapeHtml(assessment.meta.contextNotes)}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-resume-bar">
+        <div>
+          <strong>Need to continue a previous file?</strong>
+          <span>Load a previously exported <code>.json</code> save file from your device.</span>
+        </div>
+        <button type="button" class="btn btn-secondary" data-action="trigger-import">
+          Resume from Save File (.json)
+        </button>
+      </div>
+
+      ${renderSectionPager('setup')}
+    </section>
+  `;
+}
+
+function renderAreaCard(area, entry, targetHorizon) {
+  const gap = computeAreaGap(entry);
+  const hasCurrent = Boolean(entry.current);
+  const hasTarget = Boolean(entry.target);
+  const isComplete = (hasCurrent && hasTarget) || entry.current === 'na';
+
+  let statusText = 'Not yet started';
+  let statusClass = 'pill-empty';
+  if (entry.current === 'na') {
+    statusText = 'Marked N/A';
+    statusClass = 'pill-neutral';
+  } else if (isComplete) {
+    if (gap !== null && gap > 0) {
+      statusText = `Answered · Gap +${gap} stage${gap === 1 ? '' : 's'}`;
+      statusClass = 'pill-gap';
+    } else if (gap === 0) {
+      statusText = 'Answered · Target matches current';
+      statusClass = 'pill-done';
+    } else if (gap !== null && gap < 0) {
+      statusText = `Answered · Target below current (${gap})`;
+      statusClass = 'pill-warn';
+    } else {
+      statusText = 'Answered';
+      statusClass = 'pill-done';
+    }
+  } else if (hasCurrent || hasTarget) {
+    statusText = hasCurrent ? 'Needs target stage' : 'Needs current stage';
+    statusClass = 'pill-partial';
+  }
+
+  const targetStatement = entry.target && area.stages[entry.target] ? area.stages[entry.target] : '';
+
+  return `
+    <article class="card area-card" id="${escapeHtml(area.id)}" aria-labelledby="heading-${escapeHtml(area.id)}">
+      <div class="area-card-header">
+        <h3 id="heading-${escapeHtml(area.id)}">${escapeHtml(area.code)}. ${escapeHtml(area.title)}</h3>
+        <span class="area-status-pill ${statusClass}" id="status-${escapeHtml(area.id)}">${escapeHtml(statusText)}</span>
+      </div>
+
+      <fieldset class="stage-fieldset">
+        <legend class="fieldset-legend">
+          <span>Current stage — ${escapeHtml(area.code)}. ${escapeHtml(area.title)}</span>
+          ${
+            hasCurrent
+              ? `<button type="button" class="btn-clear" data-action="clear-area-field" data-area-id="${escapeHtml(area.id)}" data-field="current" aria-label="Clear current stage for ${escapeHtml(area.code)}. ${escapeHtml(area.title)}">Clear</button>`
+              : ''
+          }
+        </legend>
+
+        <div class="stage-options-list">
+          ${STAGE_OPTIONS.map((opt) => {
+            const isChecked = entry.current === opt.value;
+            const isTarget = entry.target === opt.value;
+            const desc = area.stages[opt.value] || '';
+            const descId = `${area.id}-desc-${opt.value}`;
+            const inputId = `${area.id}-cur-${opt.value}`;
+            return `
+              <div class="stage-option-row ${isChecked ? 'is-current-selected' : ''} ${isTarget ? 'is-target-marked' : ''} ${!desc ? 'is-meta-option' : ''}">
+                <div class="stage-option-top">
+                  <input
+                    type="radio"
+                    id="${escapeHtml(inputId)}"
+                    name="${escapeHtml(area.id)}-current"
+                    value="${escapeHtml(opt.value)}"
+                    data-area-id="${escapeHtml(area.id)}"
+                    data-area-field="current"
+                    ${desc ? `aria-describedby="${escapeHtml(descId)}"` : ''}
+                    ${isChecked ? 'checked' : ''}
+                  >
+                  <label for="${escapeHtml(inputId)}" class="stage-option-label">
+                    <span class="stage-option-title">${escapeHtml(opt.shortLabel)}</span>
+                    <span class="stage-markers">
+                      ${isChecked ? '<span class="tag tag-current">Current</span>' : ''}
+                      ${isTarget ? '<span class="tag tag-target">Target</span>' : ''}
+                    </span>
+                  </label>
+                </div>
+                ${desc ? `<p id="${escapeHtml(descId)}" class="stage-option-desc">${escapeHtml(desc)}</p>` : ''}
+              </div>`;
+          }).join('')}
+        </div>
+      </fieldset>
+
+      <fieldset class="target-fieldset">
+        <legend class="fieldset-legend">
+          <span>Target stage (${escapeHtml(targetHorizon || '3 years')} from now) — ${escapeHtml(area.code)}. ${escapeHtml(area.title)}</span>
+          ${
+            hasTarget
+              ? `<button type="button" class="btn-clear" data-action="clear-area-field" data-area-id="${escapeHtml(area.id)}" data-field="target" aria-label="Clear target stage for ${escapeHtml(area.code)}. ${escapeHtml(area.title)}">Clear</button>`
+              : ''
+          }
+        </legend>
+        <p class="field-hint">
+          Select the stage the group aims to reach in ${escapeHtml(targetHorizon || '3 years')}. Each numbered option corresponds to the matching stage statement listed above.
+        </p>
+
+        <div class="target-pills">
+          ${STAGE_OPTIONS.map((opt) => {
+            const isChecked = entry.target === opt.value;
+            const desc = area.stages[opt.value] || '';
+            const descId = `${area.id}-desc-${opt.value}`;
+            const inputId = `${area.id}-tgt-${opt.value}`;
+            return `
+              <label class="pill-choice target-pill ${isChecked ? 'is-selected' : ''}" for="${escapeHtml(inputId)}">
+                <input
+                  type="radio"
+                  id="${escapeHtml(inputId)}"
+                  name="${escapeHtml(area.id)}-target"
+                  value="${escapeHtml(opt.value)}"
+                  data-area-id="${escapeHtml(area.id)}"
+                  data-area-field="target"
+                  ${desc ? `aria-describedby="${escapeHtml(descId)}"` : ''}
+                  ${isChecked ? 'checked' : ''}
+                >
+                <span>${escapeHtml(opt.shortLabel)}</span>
+              </label>`;
+          }).join('')}
+        </div>
+
+        <div class="target-feedback" id="feedback-${escapeHtml(area.id)}">
+          ${
+            targetStatement
+              ? `<p class="target-preview"><strong>Selected target (${escapeHtml(formatStageLabel(entry.target))}):</strong> ${escapeHtml(targetStatement)}</p>`
+              : ''
+          }
+          ${
+            gap !== null && gap > 0
+              ? `<p class="gap-callout gap-positive"><strong>Gap to close:</strong> +${gap} stage${gap === 1 ? '' : 's'} (from ${escapeHtml(formatStageLabel(entry.current))} to ${escapeHtml(formatStageLabel(entry.target))})</p>`
+              : gap === 0
+                ? `<p class="gap-callout gap-zero"><strong>Target matches current stage</strong> (${escapeHtml(formatStageLabel(entry.current))}).</p>`
+                : gap !== null && gap < 0
+                  ? `<p class="gap-callout gap-warn" role="note"><strong>Note:</strong> Selected target stage (${escapeHtml(formatStageLabel(entry.target))}) is lower than current stage (${escapeHtml(formatStageLabel(entry.current))}). Leave as is if intentional, or adjust above.</p>`
+                  : entry.current === 'na'
+                    ? `<p class="gap-callout">This area is marked <strong>N/A</strong>. Setting a target stage is optional.</p>`
+                    : ''
+          }
+        </div>
+      </fieldset>
+
+      <div class="area-notes-block">
+        <div class="field">
+          <label for="${escapeHtml(area.id)}-notes">Evidence and discussion notes for ${escapeHtml(area.code)}. ${escapeHtml(area.title)} (optional)</label>
+          <textarea
+            id="${escapeHtml(area.id)}-notes"
+            rows="2"
+            data-area-id="${escapeHtml(area.id)}"
+            data-area-field="notes"
+            placeholder="Record supporting evidence, key challenges, or reasons behind the group's consensus..."
+          >${escapeHtml(entry.notes)}</textarea>
+        </div>
+
+        <details class="wording-details" ${entry.wordingFeedback.trim() ? 'open' : ''}>
+          <summary>
+            Draft framework wording feedback (optional)${entry.wordingFeedback.trim() ? ' — note added' : ''}
+          </summary>
+          <div class="field wording-field">
+            <label for="${escapeHtml(area.id)}-wording">Suggested rewording of stage statements for ${escapeHtml(area.code)}. ${escapeHtml(area.title)}</label>
+            <textarea
+              id="${escapeHtml(area.id)}-wording"
+              rows="2"
+              data-area-id="${escapeHtml(area.id)}"
+              data-area-field="wordingFeedback"
+              placeholder="If the group thinks any draft statement above should be reworded or clarified, note it here."
+            >${escapeHtml(entry.wordingFeedback)}</textarea>
+          </div>
+        </details>
+      </div>
+    </article>
+  `;
+}
+
+function renderGroupSection(group, assessment, progress) {
+  const gp = progress.groupProgress.find((g) => g.groupId === group.id);
+  const targetHorizon = assessment.meta.targetHorizon || '3 years';
+
+  return `
+    <section aria-labelledby="section-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="section-heading" tabindex="-1">${escapeHtml(group.fullTitle)}</h2>
+          <p class="section-intro">
+            ${gp ? `${gp.done} of ${gp.total} areas in this group answered.` : ''}
+            Select the <strong>Current stage</strong> and <strong>Target stage (${escapeHtml(targetHorizon)})</strong> for each area below.
+          </p>
+        </div>
+      </div>
+
+      <nav class="area-jump-nav" aria-label="Areas in ${escapeHtml(group.fullTitle)}">
+        <span class="jump-label">Jump to area:</span>
+        <ul>
+          ${group.areas
+            .map((area) => {
+              const e = assessment.areas[area.id];
+              const done = e && ((e.current && e.target) || e.current === 'na');
+              return `<li><a href="#${escapeHtml(area.id)}" class="jump-link ${done ? 'is-done' : ''}">${escapeHtml(area.code)}. ${escapeHtml(area.title)}${done ? ' (answered)' : ''}</a></li>`;
+            })
+            .join('')}
+        </ul>
+      </nav>
+
+      ${group.areas
+        .map((area) => renderAreaCard(area, assessment.areas[area.id], targetHorizon))
+        .join('')}
+
+      ${renderSectionPager(group.id)}
+    </section>
+  `;
+}
+
+function renderAudiencesSection(assessment, progress) {
+  return `
+    <section aria-labelledby="section-heading">
+      <h2 id="section-heading" tabindex="-1">Audiences Served</h2>
+      <p class="section-intro">${escapeHtml(AUDIENCES_INTRO)}</p>
+      <p class="section-subcount"><strong>${progress.audiencesComplete} of ${progress.totalAudiences}</strong> audiences rated.</p>
+
+      <div class="audiences-list">
+        ${AUDIENCES.map((aud) => {
+          const entry = assessment.audiences[aud.id] || { rating: '', notes: '' };
+          return `
+            <article class="card audience-card" id="${escapeHtml(aud.id)}" aria-labelledby="heading-${escapeHtml(aud.id)}">
+              <div class="area-card-header">
+                <h3 id="heading-${escapeHtml(aud.id)}">${escapeHtml(aud.name)}</h3>
+                <span class="area-status-pill ${entry.rating ? 'pill-done' : 'pill-empty'}">
+                  ${escapeHtml(formatAudienceRating(entry.rating))}
+                </span>
+              </div>
+
+              <fieldset class="target-fieldset">
+                <legend class="fieldset-legend">
+                  <span>How well served: ${escapeHtml(aud.name)}</span>
+                  ${
+                    entry.rating
+                      ? `<button type="button" class="btn-clear" data-action="clear-audience-rating" data-audience-id="${escapeHtml(aud.id)}" aria-label="Clear rating for ${escapeHtml(aud.name)}">Clear</button>`
+                      : ''
+                  }
+                </legend>
+                <div class="target-pills">
+                  ${AUDIENCE_RATINGS.map((r) => {
+                    const checked = entry.rating === r.value;
+                    const inputId = `${aud.id}-rate-${r.value}`;
+                    return `
+                      <label class="pill-choice ${checked ? 'is-selected' : ''}" for="${escapeHtml(inputId)}">
+                        <input
+                          type="radio"
+                          id="${escapeHtml(inputId)}"
+                          name="${escapeHtml(aud.id)}-rating"
+                          value="${escapeHtml(r.value)}"
+                          data-audience-id="${escapeHtml(aud.id)}"
+                          data-audience-field="rating"
+                          ${checked ? 'checked' : ''}
+                        >
+                        <span>${escapeHtml(r.label)}</span>
+                      </label>`;
+                  }).join('')}
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="${escapeHtml(aud.id)}-notes">Notes for ${escapeHtml(aud.name)} (optional)</label>
+                <textarea
+                  id="${escapeHtml(aud.id)}-notes"
+                  rows="2"
+                  data-audience-id="${escapeHtml(aud.id)}"
+                  data-audience-field="notes"
+                  placeholder="Describe access gaps, available formats, or priorities for this audience..."
+                >${escapeHtml(entry.notes)}</textarea>
+              </div>
+            </article>`;
+        }).join('')}
+      </div>
+
+      ${renderSectionPager('audiences')}
+    </section>
+  `;
+}
+
+function renderProfileSection(assessment, progress) {
+  const isCompleted = assessment.status === 'completed';
+
+  return `
+    <section aria-labelledby="section-heading">
+      <h2 id="section-heading" tabindex="-1">Profile, Gaps &amp; Priorities</h2>
+
+      <div class="callout callout-info">
+        <strong>A profile, not a score:</strong> There is no overall total and no ranking between countries. Use the gaps between current and target stages—and the audiences left out—to agree what to prioritize next.
+      </div>
+
+      <div class="card readiness-card">
+        <h3>Completion Checklist</h3>
+        <ul class="checklist">
+          <li class="${progress.hasUnitName ? 'check-ok' : 'check-todo'}">
+            <span>${progress.hasUnitName ? 'Done:' : 'Missing:'} Country, region, or language community named (${escapeHtml(getAssessmentDisplayName(assessment))})</span>
+            ${!progress.hasUnitName ? '<button type="button" class="btn-link" data-action="navigate" data-section="setup">Add name in Setup</button>' : ''}
+          </li>
+          <li class="${progress.areasComplete === progress.totalAreas ? 'check-ok' : 'check-todo'}">
+            <span>${progress.areasComplete === progress.totalAreas ? 'Done:' : 'In progress:'} ${progress.areasComplete} of ${progress.totalAreas} core areas answered</span>
+          </li>
+          <li class="${progress.audiencesComplete === progress.totalAudiences ? 'check-ok' : 'check-todo'}">
+            <span>${progress.audiencesComplete === progress.totalAudiences ? 'Done:' : 'In progress:'} ${progress.audiencesComplete} of ${progress.totalAudiences} audiences rated</span>
+            ${progress.audiencesComplete < progress.totalAudiences ? '<button type="button" class="btn-link" data-action="navigate" data-section="audiences">Review Audiences</button>' : ''}
+          </li>
+        </ul>
+
+        ${
+          progress.incompleteAreas.length > 0
+            ? `<details class="pending-details" open>
+                <summary>Jump to ${progress.incompleteAreas.length} unanswered or partial core area${progress.incompleteAreas.length === 1 ? '' : 's'}</summary>
+                <ul class="pending-list">
+                  ${progress.incompleteAreas
+                    .map(
+                      ({ area, missing }) => `
+                      <li>
+                        <span><strong>${escapeHtml(area.code)}. ${escapeHtml(area.title)}</strong> (${escapeHtml(area.groupFullTitle)}) — missing ${escapeHtml(missing)}</span>
+                        <button type="button" class="btn-link" data-action="jump-area" data-section="${escapeHtml(area.groupId)}" data-target="${escapeHtml(area.id)}">
+                          Go to area ${escapeHtml(area.code)}
+                        </button>
+                      </li>`
+                    )
+                    .join('')}
+                </ul>
+              </details>`
+            : ''
+        }
+
+        <div class="completion-actions">
+          ${
+            isCompleted
+              ? `<div class="status-banner status-completed" role="status">
+                  This assessment is marked <strong>Completed</strong>${assessment.completedAt ? ` (${escapeHtml(formatDateShort(assessment.completedAt))})` : ''}. You can export the final completed report now or reopen it as a draft.
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" data-action="navigate" data-section="export">Go to Export Completed Report</button>
+                  <button type="button" class="btn btn-secondary" data-action="set-status" data-status="draft">Reopen as Draft</button>
+                </div>`
+              : `<div class="btn-row">
+                  <button type="button" class="btn btn-primary" data-action="set-status" data-status="completed">
+                    ${progress.readyToComplete ? 'Mark Assessment as Completed' : 'Mark as Completed Anyway'}
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-action="navigate" data-section="export">
+                    Export Draft for Review
+                  </button>
+                </div>
+                ${
+                  !progress.readyToComplete
+                    ? '<p class="field-hint">Tip: You can export a draft for offline review at any time, or finish the remaining items above before marking as Completed.</p>'
+                    : '<p class="field-hint">All core areas and audiences are answered. When the group agrees on the profile and priorities, mark it as Completed.</p>'
+                }`
+          }
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Priority Gaps (Largest Gaps First)</h3>
+        ${
+          progress.priorityGaps.length > 0
+            ? `<div class="table-wrap">
+                <table class="data-table">
+                  <caption>Core areas where the target stage is higher than the current stage</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Area</th>
+                      <th scope="col">Current</th>
+                      <th scope="col">Target</th>
+                      <th scope="col">Gap</th>
+                      <th scope="col">Profile (1–5)</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${progress.priorityGaps
+                      .map(
+                        (g) => `
+                        <tr>
+                          <th scope="row">${escapeHtml(g.area.code)}. ${escapeHtml(g.area.title)}</th>
+                          <td>${escapeHtml(formatStageLabel(String(g.current)))}</td>
+                          <td>${escapeHtml(formatStageLabel(String(g.target)))}</td>
+                          <td><strong>+${g.gap}</strong></td>
+                          <td>${renderStageBar(g.current, g.target)}</td>
+                          <td>
+                            <button type="button" class="btn-link" data-action="jump-area" data-section="${escapeHtml(g.area.groupId)}" data-target="${escapeHtml(g.area.id)}" aria-label="Edit ${escapeHtml(g.area.code)}. ${escapeHtml(g.area.title)}">
+                              Edit
+                            </button>
+                          </td>
+                        </tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>`
+            : '<p>No positive numeric gaps between current and target stages yet. Complete areas in Groups A–E to populate the priority gaps view.</p>'
+        }
+      </div>
+
+      ${
+        progress.underservedAudiences.length > 0 || progress.dontKnowAreas.length > 0
+          ? `<div class="summary-two-col">
+              ${
+                progress.underservedAudiences.length > 0
+                  ? `<div class="card">
+                      <h3>Underserved Audiences</h3>
+                      <ul class="compact-list">
+                        ${progress.underservedAudiences
+                          .map(
+                            ({ audience, entry }) =>
+                              `<li><strong>${escapeHtml(audience.name)}:</strong> ${escapeHtml(formatAudienceRating(entry.rating))}${entry.notes ? ` — ${escapeHtml(entry.notes)}` : ''}</li>`
+                          )
+                          .join('')}
+                      </ul>
+                    </div>`
+                  : ''
+              }
+              ${
+                progress.dontKnowAreas.length > 0
+                  ? `<div class="card">
+                      <h3>Marked &ldquo;Don&apos;t know&rdquo; (Needs Evidence)</h3>
+                      <ul class="compact-list">
+                        ${progress.dontKnowAreas
+                          .map(
+                            ({ area, entry }) =>
+                              `<li><strong>${escapeHtml(area.code)}. ${escapeHtml(area.title)}:</strong> Current ${escapeHtml(formatStageLabel(entry.current))}, Target ${escapeHtml(formatStageLabel(entry.target))}</li>`
+                          )
+                          .join('')}
+                      </ul>
+                    </div>`
+                  : ''
+              }
+            </div>`
+          : ''
+      }
+
+      <div class="card">
+        <h3>Full Profile Across All 16 Core Areas</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Complete overview of current stage, target stage, and gap for every area</caption>
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Area</th>
+                <th scope="col">Current Stage</th>
+                <th scope="col">Target Stage</th>
+                <th scope="col">Gap</th>
+                <th scope="col">Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ALL_AREAS.map((area) => {
+                const entry = assessment.areas[area.id];
+                const gap = computeAreaGap(entry);
+                const gapLabel = gap === null ? '—' : gap > 0 ? `+${gap}` : String(gap);
+                return `
+                  <tr>
+                    <td>${escapeHtml(area.groupLetter)}</td>
+                    <th scope="row">${escapeHtml(area.code)}. ${escapeHtml(area.title)}</th>
+                    <td>${escapeHtml(formatStageLabel(entry.current))}</td>
+                    <td>${escapeHtml(formatStageLabel(entry.target))}</td>
+                    <td>${escapeHtml(gapLabel)}</td>
+                    <td>
+                      <button type="button" class="btn-link" data-action="jump-area" data-section="${escapeHtml(area.groupId)}" data-target="${escapeHtml(area.id)}" aria-label="Edit ${escapeHtml(area.code)}. ${escapeHtml(area.title)}">
+                        Edit
+                      </button>
+                    </td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <h3>Agreed Priorities &amp; Next Steps</h3>
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="prio-summary">Priority discussion summary</label>
+            <textarea
+              id="prio-summary"
+              rows="4"
+              data-priority="summary"
+              placeholder="Summarize the top 3 to 5 priorities agreed by the group based on the profile gaps and underserved audiences..."
+            >${escapeHtml(assessment.priorities.summary)}</textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="prio-actions">Agreed next actions, lead organizations, and milestones</label>
+            <textarea
+              id="prio-actions"
+              rows="4"
+              data-priority="topActions"
+              placeholder="Who will take which next steps, and what evidence needs to be gathered for any 'Don't know' areas?"
+            >${escapeHtml(assessment.priorities.topActions)}</textarea>
+          </div>
+          <div class="field">
+            <label for="prio-reviewDate">Planned follow-up review date (optional)</label>
+            <input
+              type="date"
+              id="prio-reviewDate"
+              data-priority="nextReviewDate"
+              value="${escapeHtml(assessment.priorities.nextReviewDate)}"
+            >
+          </div>
+        </div>
+      </div>
+
+      ${renderSectionPager('profile')}
+    </section>
+  `;
+}
+
+function renderExportSection(assessment, progress, store) {
+  const isCompleted = assessment.status === 'completed';
+
+  return `
+    <section aria-labelledby="section-heading">
+      <h2 id="section-heading" tabindex="-1">Save, Resume &amp; Export</h2>
+
+      <div class="status-banner ${isCompleted ? 'status-completed' : 'status-draft'}" role="note">
+        ${
+          isCompleted
+            ? `<strong>Current status: Completed</strong> (${progress.areasComplete}/${progress.totalAreas} core areas, ${progress.audiencesComplete}/${progress.totalAudiences} audiences). Exports below will be generated as a <strong>Completed Profile Report</strong>.`
+            : `<strong>Current status: Draft in progress</strong> (${progress.areasComplete}/${progress.totalAreas} core areas, ${progress.audiencesComplete}/${progress.totalAudiences} audiences answered). Exports below will be clearly marked as a <strong>Draft for Offline Review</strong> and include a checklist of pending items.`
+        }
+      </div>
+
+      <div class="card">
+        <h3>1. Export Offline Review Document (${isCompleted ? 'Completed' : 'Draft'})</h3>
+        <p>
+          Download a convenient, offline-readable version of this ${isCompleted ? 'completed' : 'draft'} framework to review with stakeholders, print, or read with assistive technology. All exports are generated directly on your device—no internet connection required.
+        </p>
+
+        <div class="export-grid">
+          <div class="export-option">
+            <h4>Accessible HTML Report (.html)</h4>
+            <p>Best for screen readers, braille displays, and offline reading in any browser. Includes Table of Contents, semantic tables, and Print/PDF button.</p>
+            <button type="button" class="btn btn-primary" data-action="export-html">
+              Download ${isCompleted ? 'Completed' : 'Draft'} HTML Report
+            </button>
+          </div>
+
+          <div class="export-option">
+            <h4>Microsoft Word Document (.docx)</h4>
+            <p>Genuine accessible Word document with heading styles and structured tables. Ideal for workshop circulation, Track Changes, and institutional sharing.</p>
+            <button type="button" class="btn btn-primary" data-action="export-docx">
+              Download ${isCompleted ? 'Completed' : 'Draft'} Word (.docx)
+            </button>
+          </div>
+
+          <div class="export-option">
+            <h4>Plain Text / Markdown (.md)</h4>
+            <p>Lightweight structured text for email summaries, braille notetakers, or collaborative documentation.</p>
+            <button type="button" class="btn btn-secondary" data-action="export-md">
+              Download Markdown (.md)
+            </button>
+          </div>
+
+          <div class="export-option">
+            <h4>Print or Save as PDF</h4>
+            <p>Opens a clean print-formatted view of the current report so you can print on paper or save a PDF directly from your browser.</p>
+            <button type="button" class="btn btn-secondary" data-action="print-report">
+              Open Printable Report
+            </button>
+          </div>
+        </div>
+
+        <div class="status-switch-row">
+          ${
+            isCompleted
+              ? '<button type="button" class="btn btn-secondary" data-action="set-status" data-status="draft">Switch back to Draft status</button>'
+              : `<button type="button" class="btn btn-secondary" data-action="set-status" data-status="completed">Mark assessment as Completed</button>
+                 <button type="button" class="btn-link" data-action="navigate" data-section="profile">Review completion checklist</button>`
+          }
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Save Progress to Return Later or Share Between Devices</h3>
+        <p>
+          Your work saves automatically in this browser so you can close the tab and continue later. To back up your work, move to another computer, or pass a draft to a colleague to continue editing, save a portable <strong>.json</strong> file.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-action="download-json">
+            Download Save File (.json)
+          </button>
+          <button type="button" class="btn btn-secondary" data-action="trigger-import">
+            Resume / Import from Save File (.json)
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Saved Assessments in This Browser (${store.items.length})</h3>
+        <p>You can keep multiple country, regional, or workshop draft assessments locally in this browser.</p>
+
+        <div class="btn-row" style="margin-bottom: 1rem;">
+          <button type="button" class="btn btn-secondary" data-action="new-assessment">
+            Start New Blank Assessment
+          </button>
+          <button type="button" class="btn btn-secondary" data-action="duplicate-assessment">
+            Duplicate Current Assessment
+          </button>
+        </div>
+
+        <ul class="saved-list">
+          ${store.items
+            .map((item) => {
+              const p = computeProgress(item);
+              const isActive = item.id === assessment.id;
+              return `
+                <li class="saved-item ${isActive ? 'is-active' : ''}">
+                  <div class="saved-item-info">
+                    <strong>${escapeHtml(getAssessmentDisplayName(item))}</strong>
+                    ${isActive ? '<span class="tag tag-current">Open now</span>' : ''}
+                    <span class="status-badge ${item.status === 'completed' ? 'status-completed' : 'status-draft'}">
+                      ${item.status === 'completed' ? 'Completed' : 'Draft'}
+                    </span>
+                    <div class="saved-item-meta">
+                      ${p.percent}% answered · Updated ${escapeHtml(formatDateShort(item.updatedAt))} ${escapeHtml(formatTime(item.updatedAt))}
+                    </div>
+                  </div>
+                  <div class="saved-item-actions">
+                    ${
+                      !isActive
+                        ? `<button type="button" class="btn btn-secondary" data-action="switch-assessment" data-id="${escapeHtml(item.id)}">Open</button>`
+                        : ''
+                    }
+                    ${
+                      store.items.length > 1
+                        ? `<button type="button" class="btn btn-danger-outline" data-action="delete-assessment" data-id="${escapeHtml(item.id)}" aria-label="Delete ${escapeHtml(getAssessmentDisplayName(item))}">Delete</button>`
+                        : ''
+                    }
+                  </div>
+                </li>`;
+            })
+            .join('')}
+        </ul>
+      </div>
+
+      ${renderSectionPager('export')}
+    </section>
+  `;
+}
+
+function renderGuideSection() {
+  return `
+    <section aria-labelledby="section-heading">
+      <h2 id="section-heading" tabindex="-1">Framework Guide &amp; Accessibility</h2>
+
+      <div class="card">
+        <h3>Purpose and how to use it</h3>
+        <p>${escapeHtml(FRAMEWORK_META.intro)}</p>
+        <ul class="guide-list">
+          ${FRAMEWORK_META.purpose
+            .map(
+              (item) =>
+                `<li><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.text)}</li>`
+            )
+            .join('')}
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Related frameworks</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Related international frameworks that informed this self-assessment</caption>
+            <thead>
+              <tr>
+                <th scope="col">Framework</th>
+                <th scope="col">What it assesses</th>
+                <th scope="col">What we borrowed</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${FRAMEWORK_META.relatedFrameworks
+                .map(
+                  (rf) => `
+                  <tr>
+                    <th scope="row">${escapeHtml(rf.name)}</th>
+                    <td>${escapeHtml(rf.assesses)}</td>
+                    <td>${escapeHtml(rf.borrowed)}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Accessibility &amp; Screen Reader Tips</h3>
+        <ul class="guide-list">
+          <li><strong>Structured headings:</strong> Use your screen reader&apos;s heading navigation (e.g., <code>H</code>, <code>2</code>, <code>3</code>) to jump between the section title (<code>H2</code>) and each core area (<code>H3</code>).</li>
+          <li><strong>Radio button descriptions:</strong> Every stage radio button is programmatically linked to its full stage statement so screen readers announce both the stage name and its full definition.</li>
+          <li><strong>No conflicting shortcuts:</strong> This tool does not override single-key screen reader navigation commands.</li>
+          <li><strong>Display customization:</strong> Use <strong>Display &amp; Accessibility</strong> in the header to switch between Light, Dark, and High Contrast themes, increase text size, or enable wider reading spacing. System high-contrast (Forced Colors) and browser zoom up to 400% are supported.</li>
+          <li><strong>Offline access:</strong> Once opened in a modern browser, the tool is cached for offline use, or it can be opened directly from the standalone single-file HTML build with no server needed.</li>
+        </ul>
+      </div>
+
+      ${renderSectionPager('guide')}
+    </section>
+  `;
+}
+
+function renderMainContent(assessment, progress, activeSection, store) {
+  if (activeSection === 'setup') {
+    return renderSetupSection(assessment, progress, store);
+  }
+  if (activeSection === 'audiences') {
+    return renderAudiencesSection(assessment, progress);
+  }
+  if (activeSection === 'profile') {
+    return renderProfileSection(assessment, progress);
+  }
+  if (activeSection === 'export') {
+    return renderExportSection(assessment, progress, store);
+  }
+  if (activeSection === 'guide') {
+    return renderGuideSection();
+  }
+  const group = GROUPS.find((g) => g.id === activeSection) || GROUPS[0];
+  return renderGroupSection(group, assessment, progress);
+}
+
+
+/* === src/app.js === */
+
+
+
+
+
+
+let store = loadStore();
+let prefs = loadDisplayPrefs();
+let uiState = {
+  displayPanelOpen: false,
+  pendingDeleteId: null,
+};
+
+const els = {
+  header: document.getElementById('app-header'),
+  sidebar: document.getElementById('section-nav'),
+  main: document.getElementById('main-content'),
+  livePolite: document.getElementById('live-polite'),
+  liveAssertive: document.getElementById('live-assertive'),
+  fileInput: document.getElementById('import-file-input'),
+  confirmDialog: document.getElementById('confirm-dialog'),
+  confirmTitle: document.getElementById('confirm-dialog-title'),
+  confirmBody: document.getElementById('confirm-dialog-body'),
+  confirmOk: document.getElementById('confirm-dialog-ok'),
+  confirmCancel: document.getElementById('confirm-dialog-cancel'),
+};
+
+function getActiveAssessment() {
+  return store.items.find((i) => i.id === store.activeId) || store.items[0];
+}
+
+function getActiveSection() {
+  const assessment = getActiveAssessment();
+  const valid = NAV_SECTIONS.some((s) => s.id === assessment.lastSection);
+  return valid ? assessment.lastSection : 'setup';
+}
+
+function announce(message, priority = 'polite') {
+  const region = priority === 'assertive' ? els.liveAssertive : els.livePolite;
+  if (!region) return;
+  region.textContent = '';
+  // Small delay ensures assistive tech always announces repeated or consecutive messages
+  setTimeout(() => {
+    region.textContent = message;
+  }, 40);
+}
+
+function applyDisplayPrefs() {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', prefs.theme);
+  root.setAttribute('data-font-size', prefs.fontSize);
+  root.setAttribute('data-reading-spacing', String(Boolean(prefs.readingSpacing)));
+}
+
+function touchAndPersist() {
+  const assessment = getActiveAssessment();
+  assessment.updatedAt = new Date().toISOString();
+  saveStore(store);
+}
+
+function renderChromeOnly() {
+  const assessment = getActiveAssessment();
+  const progress = computeProgress(assessment);
+  const activeSection = getActiveSection();
+
+  // Preserve focus if user is inside header (e.g. display preferences panel)
+  const activeId = document.activeElement?.id || '';
+  const activePref = document.activeElement?.getAttribute?.('data-pref') || '';
+  const activeVal = document.activeElement?.value || '';
+  const inHeader = els.header.contains(document.activeElement);
+
+  els.header.innerHTML = renderHeader(assessment, progress, prefs, uiState);
+  els.sidebar.innerHTML = renderSidebarNav(assessment, progress, activeSection);
+
+  if (inHeader) {
+    if (activePref) {
+      const selector = activeVal
+        ? `[data-pref="${activePref}"][value="${activeVal}"]`
+        : `[data-pref="${activePref}"]`;
+      els.header.querySelector(selector)?.focus();
+    } else if (activeId) {
+      document.getElementById(activeId)?.focus();
+    }
+  }
+}
+
+function renderAll({ focusHeading = false, focusElementId = '' } = {}) {
+  const assessment = getActiveAssessment();
+  const progress = computeProgress(assessment);
+  const activeSection = getActiveSection();
+
+  els.header.innerHTML = renderHeader(assessment, progress, prefs, uiState);
+  els.sidebar.innerHTML = renderSidebarNav(assessment, progress, activeSection);
+  els.main.innerHTML = renderMainContent(assessment, progress, activeSection, store);
+
+  if (focusElementId) {
+    const target = document.getElementById(focusElementId);
+    if (target) {
+      if (!target.hasAttribute('tabindex') && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(target.tagName)) {
+        target.setAttribute('tabindex', '-1');
+      }
+      target.focus();
+      target.scrollIntoView({ block: 'start' });
+      return;
+    }
+  }
+
+  if (focusHeading) {
+    const heading = document.getElementById('section-heading');
+    if (heading) {
+      heading.focus();
+      heading.scrollIntoView({ block: 'start' });
+    }
+  }
+}
+
+/**
+ * In-place DOM update for an area card after radio selection so focus stays intact for screen readers.
+ */
+function syncAreaCardUI(areaId) {
+  const assessment = getActiveAssessment();
+  const area = ALL_AREAS.find((a) => a.id === areaId);
+  const card = document.getElementById(areaId);
+  if (!area || !card) return;
+
+  const entry = assessment.areas[areaId];
+  const gap = computeAreaGap(entry);
+  const hasCurrent = Boolean(entry.current);
+  const hasTarget = Boolean(entry.target);
+  const isComplete = (hasCurrent && hasTarget) || entry.current === 'na';
+
+  // Update status pill
+  const statusEl = document.getElementById(`status-${areaId}`);
+  if (statusEl) {
+    let statusText = 'Not yet started';
+    let statusClass = 'pill-empty';
+    if (entry.current === 'na') {
+      statusText = 'Marked N/A';
+      statusClass = 'pill-neutral';
+    } else if (isComplete) {
+      if (gap !== null && gap > 0) {
+        statusText = `Answered · Gap +${gap} stage${gap === 1 ? '' : 's'}`;
+        statusClass = 'pill-gap';
+      } else if (gap === 0) {
+        statusText = 'Answered · Target matches current';
+        statusClass = 'pill-done';
+      } else if (gap !== null && gap < 0) {
+        statusText = `Answered · Target below current (${gap})`;
+        statusClass = 'pill-warn';
+      } else {
+        statusText = 'Answered';
+        statusClass = 'pill-done';
+      }
+    } else if (hasCurrent || hasTarget) {
+      statusText = hasCurrent ? 'Needs target stage' : 'Needs current stage';
+      statusClass = 'pill-partial';
+    }
+    statusEl.textContent = statusText;
+    statusEl.className = `area-status-pill ${statusClass}`;
+  }
+
+  // Update stage option rows & tags
+  for (const opt of STAGE_OPTIONS) {
+    const curInput = document.getElementById(`${areaId}-cur-${opt.value}`);
+    const row = curInput?.closest('.stage-option-row');
+    if (row) {
+      const isCur = entry.current === opt.value;
+      const isTgt = entry.target === opt.value;
+      row.classList.toggle('is-current-selected', isCur);
+      row.classList.toggle('is-target-marked', isTgt);
+      const markers = row.querySelector('.stage-markers');
+      if (markers) {
+        markers.innerHTML =
+          (isCur ? '<span class="tag tag-current">Current</span>' : '') +
+          (isTgt ? '<span class="tag tag-target">Target</span>' : '');
+      }
+    }
+    const tgtInput = document.getElementById(`${areaId}-tgt-${opt.value}`);
+    const pill = tgtInput?.closest('.pill-choice');
+    if (pill) {
+      pill.classList.toggle('is-selected', entry.target === opt.value);
+    }
+  }
+
+  // Update target preview & gap feedback
+  const fbEl = document.getElementById(`feedback-${areaId}`);
+  if (fbEl) {
+    const targetStatement = entry.target && area.stages[entry.target] ? area.stages[entry.target] : '';
+    let html = '';
+    if (targetStatement) {
+      html += `<p class="target-preview"><strong>Selected target (${escapeHtml(formatStageLabel(entry.target))}):</strong> ${escapeHtml(targetStatement)}</p>`;
+    }
+    if (gap !== null && gap > 0) {
+      html += `<p class="gap-callout gap-positive"><strong>Gap to close:</strong> +${gap} stage${gap === 1 ? '' : 's'} (from ${escapeHtml(formatStageLabel(entry.current))} to ${escapeHtml(formatStageLabel(entry.target))})</p>`;
+    } else if (gap === 0) {
+      html += `<p class="gap-callout gap-zero"><strong>Target matches current stage</strong> (${escapeHtml(formatStageLabel(entry.current))}).</p>`;
+    } else if (gap !== null && gap < 0) {
+      html += `<p class="gap-callout gap-warn" role="note"><strong>Note:</strong> Selected target stage (${escapeHtml(formatStageLabel(entry.target))}) is lower than current stage (${escapeHtml(formatStageLabel(entry.current))}). Leave as is if intentional, or adjust above.</p>`;
+    } else if (entry.current === 'na') {
+      html += `<p class="gap-callout">This area is marked <strong>N/A</strong>. Setting a target stage is optional.</p>`;
+    }
+    fbEl.innerHTML = html;
+  }
+
+  // Ensure Clear buttons appear when values are set
+  const fieldsets = card.querySelectorAll('fieldset');
+  const currentLegend = fieldsets[0]?.querySelector('legend');
+  const targetLegend = fieldsets[1]?.querySelector('legend');
+  if (currentLegend) {
+    const existing = currentLegend.querySelector('.btn-clear');
+    if (hasCurrent && !existing) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-clear';
+      btn.dataset.action = 'clear-area-field';
+      btn.dataset.areaId = areaId;
+      btn.dataset.field = 'current';
+      btn.setAttribute('aria-label', `Clear current stage for ${area.code}. ${area.title}`);
+      btn.textContent = 'Clear';
+      currentLegend.appendChild(btn);
+    } else if (!hasCurrent && existing) {
+      existing.remove();
+    }
+  }
+  if (targetLegend) {
+    const existing = targetLegend.querySelector('.btn-clear');
+    if (hasTarget && !existing) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-clear';
+      btn.dataset.action = 'clear-area-field';
+      btn.dataset.areaId = areaId;
+      btn.dataset.field = 'target';
+      btn.setAttribute('aria-label', `Clear target stage for ${area.code}. ${area.title}`);
+      btn.textContent = 'Clear';
+      targetLegend.appendChild(btn);
+    } else if (!hasTarget && existing) {
+      existing.remove();
+    }
+  }
+
+  // Update jump link state
+  const jumpLink = els.main.querySelector(`.area-jump-nav a[href="#${areaId}"]`);
+  if (jumpLink) {
+    jumpLink.classList.toggle('is-done', isComplete);
+    jumpLink.textContent = `${area.code}. ${area.title}${isComplete ? ' (answered)' : ''}`;
+  }
+
+  renderChromeOnly();
+}
+
+function syncAudienceCardUI(audId) {
+  const assessment = getActiveAssessment();
+  const aud = AUDIENCES.find((a) => a.id === audId);
+  const card = document.getElementById(audId);
+  if (!aud || !card) return;
+
+  const entry = assessment.audiences[audId];
+  const pillStatus = card.querySelector('.area-status-pill');
+  if (pillStatus) {
+    pillStatus.textContent = formatAudienceRating(entry.rating);
+    pillStatus.className = `area-status-pill ${entry.rating ? 'pill-done' : 'pill-empty'}`;
+  }
+
+  card.querySelectorAll('input[type="radio"]').forEach((input) => {
+    input.closest('.pill-choice')?.classList.toggle('is-selected', input.value === entry.rating);
+  });
+
+  const legend = card.querySelector('legend');
+  if (legend) {
+    const existing = legend.querySelector('.btn-clear');
+    if (entry.rating && !existing) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-clear';
+      btn.dataset.action = 'clear-audience-rating';
+      btn.dataset.audienceId = audId;
+      btn.setAttribute('aria-label', `Clear rating for ${aud.name}`);
+      btn.textContent = 'Clear';
+      legend.appendChild(btn);
+    } else if (!entry.rating && existing) {
+      existing.remove();
+    }
+  }
+
+  const subcount = els.main.querySelector('.section-subcount');
+  if (subcount) {
+    const progress = computeProgress(assessment);
+    subcount.innerHTML = `<strong>${progress.audiencesComplete} of ${progress.totalAudiences}</strong> audiences rated.`;
+  }
+
+  renderChromeOnly();
+}
+
+function triggerDownload(content, filename, mimeType) {
+  const blob = content instanceof Blob ? content : new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function openPrintableReport(assessment) {
+  const html = generateHtmlReport(assessment);
+  const win = window.open('', '_blank');
+  if (win && win.document) {
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+    win.focus();
+    setTimeout(() => {
+      try {
+        win.print();
+      } catch {
+        // User can use the built-in Print button in the opened tab
+      }
+    }, 250);
+    announce('Printable report opened in a new window.');
+    return;
+  }
+  // Fallback if popup blocked: print via hidden iframe
+  const iframe = document.createElement('iframe');
+  iframe.style.position = 'fixed';
+  iframe.style.width = '0';
+  iframe.style.height = '0';
+  iframe.style.border = '0';
+  iframe.title = 'Printable assessment report';
+  document.body.appendChild(iframe);
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(html);
+  iframe.contentDocument.close();
+  iframe.contentWindow.focus();
+  iframe.contentWindow.print();
+  setTimeout(() => iframe.remove(), 3000);
+  announce('Print dialog opened.');
+}
+
+function navigateTo(sectionId, { targetElementId = '' } = {}) {
+  const assessment = getActiveAssessment();
+  assessment.lastSection = sectionId;
+  saveStore(store);
+
+  if (targetElementId) {
+    renderAll({ focusElementId: `heading-${targetElementId}` });
+  } else {
+    renderAll({ focusHeading: true });
+  }
+  const sec = NAV_SECTIONS.find((s) => s.id === sectionId);
+  if (sec) {
+    announce(`Opened section: ${sec.label}`);
+  }
+}
+
+// Global click delegation
+document.addEventListener('click', (event) => {
+  // Allow clicking anywhere on a stage description row (when not selecting text) to choose that radio
+  const stageRow = event.target.closest('.stage-option-row');
+  if (stageRow && !event.target.closest('input, label, button, a')) {
+    const selection = typeof window !== 'undefined' ? window.getSelection()?.toString() : '';
+    if (!selection) {
+      const radio = stageRow.querySelector('input[type="radio"]');
+      if (radio) {
+        radio.focus();
+        if (!radio.checked) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      return;
+    }
+  }
+
+  const btn = event.target.closest('[data-action]');
+  if (!btn) return;
+
+  const action = btn.dataset.action;
+  const assessment = getActiveAssessment();
+
+  if (action === 'navigate') {
+    navigateTo(btn.dataset.section);
+    return;
+  }
+
+  if (action === 'jump-area') {
+    navigateTo(btn.dataset.section, { targetElementId: btn.dataset.target });
+    return;
+  }
+
+  if (action === 'toggle-display-panel') {
+    uiState.displayPanelOpen = !uiState.displayPanelOpen;
+    renderChromeOnly();
+    const toggleBtn = els.header.querySelector('[data-action="toggle-display-panel"]');
+    toggleBtn?.focus();
+    announce(
+      uiState.displayPanelOpen
+        ? 'Display and accessibility preferences opened.'
+        : 'Display and accessibility preferences closed.'
+    );
+    return;
+  }
+
+  if (action === 'clear-area-field') {
+    const areaId = btn.dataset.areaId;
+    const field = btn.dataset.field;
+    if (assessment.areas[areaId]) {
+      assessment.areas[areaId][field] = '';
+      touchAndPersist();
+      const radioSelector = `input[data-area-id="${areaId}"][data-area-field="${field}"]`;
+      document.querySelectorAll(radioSelector).forEach((el) => {
+        el.checked = false;
+      });
+      syncAreaCardUI(areaId);
+      const firstRadio = document.querySelector(radioSelector);
+      firstRadio?.focus();
+      announce(`Cleared ${field} stage.`);
+    }
+    return;
+  }
+
+  if (action === 'clear-audience-rating') {
+    const audId = btn.dataset.audienceId;
+    if (assessment.audiences[audId]) {
+      assessment.audiences[audId].rating = '';
+      touchAndPersist();
+      const radioSelector = `input[data-audience-id="${audId}"][data-audience-field="rating"]`;
+      document.querySelectorAll(radioSelector).forEach((el) => {
+        el.checked = false;
+      });
+      syncAudienceCardUI(audId);
+      document.querySelector(radioSelector)?.focus();
+      announce('Cleared audience rating.');
+    }
+    return;
+  }
+
+  if (action === 'set-status') {
+    const nextStatus = btn.dataset.status === 'completed' ? 'completed' : 'draft';
+    assessment.status = nextStatus;
+    assessment.completedAt = nextStatus === 'completed' ? new Date().toISOString() : null;
+    touchAndPersist();
+    renderAll({ focusHeading: true });
+    announce(
+      nextStatus === 'completed'
+        ? 'Assessment marked as Completed. You can now export the final completed report.'
+        : 'Assessment reopened as Draft.'
+    );
+    return;
+  }
+
+  if (action === 'download-json') {
+    const filename = buildExportFilename(assessment, 'json');
+    triggerDownload(serializeAssessmentJson(assessment), filename, 'application/json;charset=utf-8');
+    announce(`Saved progress file ${filename}.`);
+    return;
+  }
+
+  if (action === 'export-html') {
+    const filename = buildExportFilename(assessment, 'html');
+    triggerDownload(generateHtmlReport(assessment), filename, 'text/html;charset=utf-8');
+    announce(`Downloaded accessible HTML report ${filename}.`);
+    return;
+  }
+
+  if (action === 'export-docx') {
+    const filename = buildExportFilename(assessment, 'docx');
+    const bytes = generateDocxBytes(assessment);
+    triggerDownload(
+      bytes,
+      filename,
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    );
+    announce(`Downloaded Word document ${filename}.`);
+    return;
+  }
+
+  if (action === 'export-md') {
+    const filename = buildExportFilename(assessment, 'md');
+    triggerDownload(generateMarkdownReport(assessment), filename, 'text/markdown;charset=utf-8');
+    announce(`Downloaded Markdown report ${filename}.`);
+    return;
+  }
+
+  if (action === 'print-report') {
+    openPrintableReport(assessment);
+    return;
+  }
+
+  if (action === 'trigger-import') {
+    els.fileInput.value = '';
+    els.fileInput.click();
+    return;
+  }
+
+  if (action === 'new-assessment') {
+    const fresh = createEmptyAssessment();
+    store.items.unshift(fresh);
+    store.activeId = fresh.id;
+    saveStore(store);
+    renderAll({ focusHeading: true });
+    announce('Started a new blank assessment.');
+    return;
+  }
+
+  if (action === 'duplicate-assessment') {
+    const copy = parseAssessmentJson(serializeAssessmentJson(assessment));
+    copy.id = createEmptyAssessment().id;
+    copy.status = 'draft';
+    copy.completedAt = null;
+    copy.meta.unitName = assessment.meta.unitName
+      ? `${assessment.meta.unitName} (Copy)`
+      : 'Untitled Assessment (Copy)';
+    copy.createdAt = new Date().toISOString();
+    copy.updatedAt = copy.createdAt;
+    store.items.unshift(copy);
+    store.activeId = copy.id;
+    saveStore(store);
+    renderAll({ focusHeading: true });
+    announce(`Duplicated assessment as ${copy.meta.unitName}.`);
+    return;
+  }
+
+  if (action === 'switch-assessment') {
+    const id = btn.dataset.id;
+    const found = store.items.find((i) => i.id === id);
+    if (found) {
+      store.activeId = found.id;
+      saveStore(store);
+      renderAll({ focusHeading: true });
+      announce(`Switched to ${getAssessmentDisplayName(found)}.`);
+    }
+    return;
+  }
+
+  if (action === 'delete-assessment') {
+    const id = btn.dataset.id;
+    const target = store.items.find((i) => i.id === id);
+    if (!target || store.items.length <= 1) return;
+    uiState.pendingDeleteId = id;
+    els.confirmTitle.textContent = 'Delete saved assessment?';
+    els.confirmBody.textContent = `This will permanently remove "${getAssessmentDisplayName(target)}" from this browser. Download a .json backup first if you may need it later.`;
+    if (typeof els.confirmDialog.showModal === 'function') {
+      els.confirmDialog.showModal();
+    } else {
+      confirmDelete();
+    }
+  }
+});
+
+// Change delegation (radios, selects, preferences)
+document.addEventListener('change', (event) => {
+  const target = event.target;
+  const assessment = getActiveAssessment();
+
+  // Display preferences
+  if (target.dataset.pref) {
+    const key = target.dataset.pref;
+    prefs[key] = target.type === 'checkbox' ? target.checked : target.value;
+    saveDisplayPrefs(prefs);
+    applyDisplayPrefs();
+    renderChromeOnly();
+    announce(`Updated display setting: ${key}.`);
+    return;
+  }
+
+  // Metadata select or date
+  if (target.dataset.meta) {
+    assessment.meta[target.dataset.meta] = target.value;
+    touchAndPersist();
+    renderChromeOnly();
+    return;
+  }
+
+  // Priority date
+  if (target.dataset.priority) {
+    assessment.priorities[target.dataset.priority] = target.value;
+    touchAndPersist();
+    renderChromeOnly();
+    return;
+  }
+
+  // Area current/target radio
+  if (target.dataset.areaId && (target.dataset.areaField === 'current' || target.dataset.areaField === 'target')) {
+    const areaId = target.dataset.areaId;
+    const field = target.dataset.areaField;
+    assessment.areas[areaId][field] = target.value;
+    touchAndPersist();
+    syncAreaCardUI(areaId);
+    const gap = computeAreaGap(assessment.areas[areaId]);
+    const gapMsg =
+      gap !== null && gap > 0
+        ? ` Gap is plus ${gap} stage${gap === 1 ? '' : 's'}.`
+        : gap !== null && gap < 0
+          ? ' Note: target stage is lower than current stage.'
+          : '';
+    announce(
+      `Saved ${field} stage as ${formatStageLabel(target.value)}.${gapMsg}`
+    );
+    return;
+  }
+
+  // Audience rating radio
+  if (target.dataset.audienceId && target.dataset.audienceField === 'rating') {
+    const audId = target.dataset.audienceId;
+    assessment.audiences[audId].rating = target.value;
+    touchAndPersist();
+    syncAudienceCardUI(audId);
+    announce(`Saved rating as ${formatAudienceRating(target.value)}.`);
+  }
+});
+
+// Live text input delegation (no re-render of main content so caret never jumps)
+let chromeUpdateTimer = null;
+document.addEventListener('input', (event) => {
+  const target = event.target;
+  const assessment = getActiveAssessment();
+
+  if (target.dataset.meta) {
+    assessment.meta[target.dataset.meta] = target.value;
+    touchAndPersist();
+    clearTimeout(chromeUpdateTimer);
+    chromeUpdateTimer = setTimeout(() => renderChromeOnly(), 350);
+    return;
+  }
+
+  if (target.dataset.areaId && (target.dataset.areaField === 'notes' || target.dataset.areaField === 'wordingFeedback')) {
+    assessment.areas[target.dataset.areaId][target.dataset.areaField] = target.value;
+    touchAndPersist();
+    return;
+  }
+
+  if (target.dataset.audienceId && target.dataset.audienceField === 'notes') {
+    assessment.audiences[target.dataset.audienceId].notes = target.value;
+    touchAndPersist();
+    return;
+  }
+
+  if (target.dataset.priority) {
+    assessment.priorities[target.dataset.priority] = target.value;
+    touchAndPersist();
+  }
+});
+
+// File import (.json)
+els.fileInput?.addEventListener('change', async (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const imported = parseAssessmentJson(text);
+    const existingIdx = store.items.findIndex((i) => i.id === imported.id);
+    if (existingIdx >= 0) {
+      store.items[existingIdx] = imported;
+    } else {
+      store.items.unshift(imported);
+    }
+    store.activeId = imported.id;
+    saveStore(store);
+    renderAll({ focusHeading: true });
+    announce(`Loaded assessment "${getAssessmentDisplayName(imported)}" from ${file.name}.`);
+  } catch (err) {
+    announce(`Could not load file: ${err.message}`, 'assertive');
+  }
+});
+
+function confirmDelete() {
+  const id = uiState.pendingDeleteId;
+  uiState.pendingDeleteId = null;
+  if (!id || store.items.length <= 1) return;
+  const target = store.items.find((i) => i.id === id);
+  const removedName = target ? getAssessmentDisplayName(target) : 'assessment';
+  store.items = store.items.filter((i) => i.id !== id);
+  if (store.activeId === id) {
+    store.activeId = store.items[0].id;
+  }
+  saveStore(store);
+  renderAll({ focusHeading: true });
+  announce(`Deleted "${removedName}".`);
+}
+
+els.confirmOk?.addEventListener('click', () => {
+  els.confirmDialog.close();
+  confirmDelete();
+});
+
+els.confirmCancel?.addEventListener('click', () => {
+  uiState.pendingDeleteId = null;
+  els.confirmDialog.close();
+});
+
+// Service Worker registration for offline PWA use (HTTP/HTTPS only)
+if (
+  typeof navigator !== 'undefined' &&
+  'serviceWorker' in navigator &&
+  (location.protocol === 'https:' || location.protocol === 'http:')
+) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Service worker is optional; app continues normally without it.
+    });
+  });
+}
+
+// Initial boot
+applyDisplayPrefs();
+renderAll();
+
+})();
+  </script>
+</body>
+</html>
